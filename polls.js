@@ -63,7 +63,7 @@
     @keyframes pollAnnouncementIn { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
     #pollCreatorButton { position:relative; z-index:8; box-sizing:border-box; width:auto; min-width:0; margin:0 7px 0 0; padding:10px 12px; min-height:0; font-size:24px; line-height:normal; border:1px solid rgba(255,255,255,.22); border-radius:9px; background:#8FA7E8; color:#17233f; font-family:'k8x12S',sans-serif; cursor:pointer; white-space:nowrap; flex:0 0 auto; }
     #pollCreatorButton:disabled { opacity:.55; cursor:not-allowed; }
-    #pollCreatorModal { position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; padding:14px; background:rgba(0,0,0,.68); }
+    #pollCreatorModal {position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; min-height:100vh; min-height:100dvh; box-sizing:border-box; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.68); }
     #pollCreatorModal.open { display:flex; }
     #pollCreatorBox { width:min(520px,100%); max-height:90dvh; overflow:auto; box-sizing:border-box; padding:16px; border:1px solid rgba(255,255,255,.2); border-radius:18px; background:#17334e; color:#fff; box-shadow:0 12px 40px #0008; font-family:'k8x12S',sans-serif; }
     #pollCreatorBox h3 { margin:0 0 12px; font-size:20px; }
@@ -106,7 +106,7 @@
       <div id="pollCreatorStatus" role="status"></div>
       <div class="poll-creator-actions"><button type="button" id="pollCreateSubmit">作成して表示</button><button type="button" id="pollCreateCancel" class="secondary">キャンセル</button></div>
     </div>`;
-  document.body.appendChild(modal);
+  document.documentElement.appendChild(modal);
 
   const createButton = document.createElement('button');
   createButton.type = 'button';
