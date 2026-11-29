@@ -944,36 +944,6 @@ let initialDataReady = false;
   }
 
 
-const matched = (firebaseVersionKey === THIS_HTML_VERSION_KEY);
-            isCurrentVersion = matched;
-
-            if (matched) {
-                setFormEnabled(true);
-                usageWarningDiv.style.display = 'none';
-                usageWarningDiv.textContent = '';
-                console.log("バージョンが一致しました。最新バージョンです。");
-            } else {
-                setFormEnabled(false);
-                usageWarningDiv.style.display = 'block';
-                usageWarningDiv.innerHTML = `このバージョンは古くなっています。<br>最新版をご利用ください。<br>(現在のバージョン: ${THIS_HTML_VERSION_KEY}, 最新バージョン: ${firebaseVersionKey})`;
-                console.warn(`バージョンが一致しません。このHTMLのバージョン: ${THIS_HTML_VERSION_KEY}, Firebaseのバージョン: ${firebaseVersionKey}`);
-            }
-
-            if (!versionCheckInitialized) {
-                versionCheckInitialized = true;
-                try {
-                    await loadInitialTweetsAndMonitorChanges();
-                    setupRealtimeListeners();
-                    setupNicoAreaRealtimeListener();
-                } catch (error) {
-                    console.error("初期化に失敗しました:", error);
-                    setFormEnabled(false);
-                    usageWarningDiv.style.display = 'block';
-                    usageWarningDiv.innerHTML = 'バージョンチェックに失敗しました。<br>インターネット接続を確認してください。';
-                }
-            }
-        }
-
                 // 認証完了までフォームを無効化
         setFormEnabled(false);
         usageWarningDiv.style.display = 'block';
