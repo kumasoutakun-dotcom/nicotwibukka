@@ -860,24 +860,88 @@ if (!presenceTrackingInitialized) {
       // --- バージョンチェック機能の追加 ---
 }
   function setFormEnabled(enabled) {
-      nicknameInput.disabled = !enabled;
-      commentInput.disabled = !enabled;
-      commentTypeSelect.disabled = !enabled;
-      commentSizeSelect.disabled = !enabled;
-      predefinedColorSelect.disabled = !enabled;
-      commentColorPicker.disabled = !enabled;
-      submitButton.disabled = !enabled;
-      document.getElementById('clearInputBtn').disabled = !enabled;
-  }
-  let versionCheckInitialized = false;
+    // Firebaseの準備状態をpolls.jsにも共有
+    document.documentElement.dataset.firebaseReady =
+        enabled ? 'true' : 'false';
+
+    nicknameInput.disabled = !enabled;
+    commentInput.disabled = !enabled;
+
+    // 五千兆形式の入力欄
+    document.getElementById('comment_part1').disabled = !enabled;
+    document.getElementById('comment_part2').disabled = !enabled;
+
+    commentTypeSelect.disabled = !enabled;
+    commentSizeSelect.disabled = !enabled;
+    predefinedColorSelect.disabled = !enabled;
+    commentColorPicker.disabled = !enabled;
+    submitButton.disabled = !enabled;
+    document.getElementById('clearInputBtn').disabled = !enabled;
+
+    // 投票作成ボタンの状態も更新
+    if (typeof window.updatePollCreatorButtonState === 'function') {
+        window.updatePollCreatorButtonState();
+    }
+}
+
+let versionCheckInitialized = false;
+let initialDataReady = false;
 
   async function checkAppVersion(firebaseVersionKey) {
-            if (!versionCheckInitialized) {
-                // 初回のみ：フォーム無効＋「チェック中」表示
-                setFormEnabled(false);
-                usageWarningDiv.style.display = 'block';
-                usageWarningDiv.textContent = 'バージョンチェック中...';
+    const matched = (firebaseVersionKey === THIS_HTML_VERSION_KEY);
+    isCurrentVersion = matched;
+
+    if (matched) {
+        if (initialDataReady) {
+            setFormEnabled(true);
+            usageWarningDiv.style.display = 'none';
+            usageWarningDiv.textContent = '';
+        } else {
+            setFormEnabled(false);
+            usageWarningDiv.style.display = 'block';
+            usageWarningDiv.textContent = '投稿データ読み込み中...';
+        }
+
+        console.log("バージョンが一致しました。最新バージョンです。");
+    } else {
+        setFormEnabled(false);
+        usageWarningDiv.style.display = 'block';
+        usageWarningDiv.innerHTML =
+            `このバージョンは古くなっています。<br>
+            最新版をご利用ください。<br>
+            (現在のバージョン: ${THIS_HTML_VERSION_KEY},
+            最新バージョン: ${firebaseVersionKey})`;
+
+        console.warn("このHTMLは最新版ではありません。");
+    }
+
+    if (!versionCheckInitialized) {
+        versionCheckInitialized = true;
+
+        try {
+            await loadInitialTweetsAndMonitorChanges();
+            setupRealtimeListeners();
+            setupNicoAreaRealtimeListener();
+
+            initialDataReady = true;
+
+            if (isCurrentVersion) {
+                setFormEnabled(true);
+                usageWarningDiv.style.display = 'none';
+                usageWarningDiv.textContent = '';
             }
+
+        } catch (error) {
+            console.error("初期化に失敗しました:", error);
+
+            setFormEnabled(false);
+            usageWarningDiv.style.display = 'block';
+            usageWarningDiv.innerHTML =
+                'バージョンチェックに失敗しました。<br>' +
+                'インターネット接続を確認してください。';
+        }
+    }
+  }
 
 
 const matched = (firebaseVersionKey === THIS_HTML_VERSION_KEY);
