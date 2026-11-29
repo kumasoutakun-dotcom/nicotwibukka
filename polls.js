@@ -156,10 +156,27 @@
 
   function updateCreateButton() {
     const full = activeEntries().length >= 4;
-    createButton.disabled = full || creatingPoll;
-    createButton.textContent = full ? '進行中の投票は最大4件です' : '＋ 投票を作成';
-    createButton.title = full ? '投票が終了すると新しい投票を作成できます' : '新しい投票を作成';
-  }
+    const firebaseReady =
+        document.documentElement.dataset.firebaseReady === 'true';
+
+    createButton.disabled =
+        !firebaseReady || full || creatingPoll;
+
+    createButton.textContent =
+        full ? '進行中の投票は最大4件です' : '＋ 投票を作成';
+
+    createButton.title = !firebaseReady
+        ? 'Firebaseの準備が完了するまでお待ちください'
+        : full
+            ? '投票が終了すると新しい投票を作成できます'
+            : '新しい投票を作成';
+}
+
+// firebase.jsから状態を更新できるようにする
+window.updatePollCreatorButtonState = updateCreateButton;
+
+// 初期状態を反映
+updateCreateButton();
 
   function addChoiceField(value) {
     const row = document.createElement('div');
