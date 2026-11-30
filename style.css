@@ -2709,6 +2709,10 @@ button[type="submit"] {
 }
 
 .feed-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
     min-height: 44px;
     border: 1px solid transparent;
     border-radius: var(--m3-shape-pill);
@@ -2717,11 +2721,37 @@ button[type="submit"] {
     box-shadow: none !important;
 }
 
+.feed-tab-icon {
+    display: inline-flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    border-radius: var(--m3-shape-pill);
+    background: transparent;
+    color: inherit;
+    transition:
+        background-color 180ms var(--m3-motion-standard),
+        color 180ms var(--m3-motion-standard);
+}
+
+.feed-tab-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
 .feed-tab.active-tab {
-    background: var(--m3-secondary-container);
-    color: var(--m3-on-secondary-container);
+    background: transparent;
+    color: var(--m3-on-surface);
     border-color: transparent;
     box-shadow: none !important;
+}
+
+.feed-tab.active-tab .feed-tab-icon {
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
 }
 
 #utilitySidebarToggle {
