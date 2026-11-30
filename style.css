@@ -2927,15 +2927,15 @@ textarea:focus-visible {
     font-family: 'Akshar', 'GenZenGothicKaiC', sans-serif;
 }
 
-/* Match the post action to the file replay action.
-   Keep both on the same Material 3 primary-container role. */
-#formArea button[type="submit"] {
+/* The submit action and file replay action share one Material 3 color role. */
+#formArea button[type="submit"],
+#replayTxtStartBtn {
     background: var(--m3-primary-container);
     color: var(--m3-on-primary-container);
     border-color: var(--m3-outline-variant);
 }
 
-/* Keep the comment text and author-name text identical in color.
+/* Comment and author-name inputs share the same text color.
    Existing Akshar -> GenZenGothicKaiC font stacks remain untouched. */
 #formArea input#comment,
 #formArea input#nickname {
