@@ -118,10 +118,19 @@
     接続がありません
 </div>
 
-            <div id="feedTabs">
-                <button type="button" id="tabNewBtn" class="feed-tab active-tab" onclick="switchFeedTab('new')">新着</button>
-                <button type="button" id="tabTrendBtn" class="feed-tab" onclick="switchFeedTab('trend')">話題</button>
-                <button type="button" id="tabPollBtn" class="feed-tab" onclick="switchFeedTab('polls')">投票</button>
+            <div id="feedTabs" aria-label="投稿表示の切り替え">
+                <button type="button" id="tabNewBtn" class="feed-tab active-tab" onclick="switchFeedTab('new')" aria-current="page">
+                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/></svg></span>
+                    <span class="feed-tab-label">新着</span>
+                </button>
+                <button type="button" id="tabTrendBtn" class="feed-tab" onclick="switchFeedTab('trend')">
+                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 5-5 3 3 8-9"/><path d="M14 6h6v6"/></svg></span>
+                    <span class="feed-tab-label">話題</span>
+                </button>
+                <button type="button" id="tabPollBtn" class="feed-tab" onclick="switchFeedTab('polls')">
+                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span>
+                    <span class="feed-tab-label">投票</span>
+                </button>
             </div>
             <div id="tweetStream"></div>
             <div id="pollTabContent" hidden></div>
