@@ -2921,6 +2921,29 @@ textarea:focus-visible {
     font-family: var(--m3-font-ui);
 }
 
+/* Quoted-post card: rounded-xl surface with a curved, tapered left accent. */
+.quote-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--m3-outline-variant);
+    border-left: 0;
+    border-radius: var(--m3-shape-small);
+    padding-left: 14px;
+}
+
+.quote-card::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 4px;
+    border-radius: 9999px;
+    background: var(--m3-primary);
+    pointer-events: none;
+}
+
 /* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
 #formArea input#comment,
 #formArea input#nickname {
