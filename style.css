@@ -2921,7 +2921,7 @@ textarea:focus-visible {
     font-family: var(--m3-font-ui);
 }
 
-/* Quoted-post card: clipped 12px corners with an accent that tapers into them. */
+/* Quoted-post card: inset accent follows the 12px rounded corners. */
 .quote-card {
     overflow: hidden;
     border: 1px solid var(--m3-outline-variant);
@@ -2930,7 +2930,6 @@ textarea:focus-visible {
     padding-left: 14px;
     box-shadow: inset 4px 0 0 0 var(--m3-primary);
 }
-
 
 
 /* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
@@ -2947,15 +2946,17 @@ textarea:focus-visible {
     border-color: var(--m3-outline-variant);
 }
 
-/* Comment text and placeholder match the author-name input color. */
+/* Comment and author-name fields share the same foreground, including placeholder text. */
 #formArea input#comment,
 #formArea input#nickname {
-    color: var(--m3-on-surface);
+    color: var(--m3-on-surface) !important;
+    -webkit-text-fill-color: var(--m3-on-surface) !important;
 }
 
-#formArea input#comment::placeholder {
-    color: var(--m3-on-surface);
-    -webkit-text-fill-color: var(--m3-on-surface);
-    opacity: 1;
+#formArea input#comment::placeholder,
+#formArea input#nickname::placeholder {
+    color: currentColor !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
 }
 
