@@ -2877,6 +2877,50 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
+/* Surface-based dividers replace inset elevation lines. */
+@media (min-aspect-ratio: 2/3) {
+    #twiArea {
+        border-left: 1px solid var(--m3-outline-variant);
+        box-shadow: none !important;
+    }
+}
+
+@media (max-aspect-ratio: 2/3) {
+    #nicoArea,
+    #headerSection,
+    #formArea {
+        border-bottom: 1px solid var(--m3-outline-variant);
+        box-shadow: none !important;
+    }
+}
+
+/* Poll previews embedded in quote cards use the same surface and accent roles. */
+.quote-poll-choice-bar {
+    background: var(--m3-surface-container-highest);
+}
+
+.quote-poll-choice-bar > span {
+    background: var(--m3-primary);
+}
+
+.quote-poll-total {
+    color: var(--m3-on-surface-variant);
+}
+
+.quote-mention:hover {
+    color: var(--m3-primary);
+}
+
+/* Native file picker control follows the same component shape and color roles. */
+#replayPanel input[type="file"]::file-selector-button {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-pill);
+    padding: 6px 12px;
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+    font-family: var(--m3-font-ui);
+}
+
 /* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
 #formArea input#comment,
 #formArea input#nickname {
