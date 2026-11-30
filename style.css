@@ -2921,13 +2921,13 @@ textarea:focus-visible {
     font-family: var(--m3-font-ui);
 }
 
-/* Quoted-post card: rounded-xl surface with a curved, tapered left accent. */
+/* Quoted-post card: clipped 12px corners with an accent that tapers into them. */
 .quote-card {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--m3-outline-variant);
     border-left: 0;
-    border-radius: var(--m3-shape-small);
+    border-radius: 12px;
     padding-left: 14px;
 }
 
@@ -2936,10 +2936,10 @@ textarea:focus-visible {
     position: absolute;
     z-index: 1;
     left: 0;
-    top: 7px;
-    bottom: 7px;
+    top: 0;
+    bottom: 0;
     width: 4px;
-    border-radius: 9999px;
+    border-radius: 12px 0 0 12px;
     background: var(--m3-primary);
     pointer-events: none;
 }
@@ -2958,10 +2958,14 @@ textarea:focus-visible {
     border-color: var(--m3-outline-variant);
 }
 
-/* Comment and author-name inputs share the same text color.
-   Existing Akshar -> GenZenGothicKaiC font stacks remain untouched. */
+/* Comment text and placeholder match the author-name input color. */
 #formArea input#comment,
 #formArea input#nickname {
     color: var(--m3-on-surface);
+}
+
+#formArea input#comment::placeholder {
+    color: var(--m3-on-surface);
+    opacity: 1;
 }
 
