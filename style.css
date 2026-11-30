@@ -2464,43 +2464,44 @@ input#nickname,
 :root {
     color-scheme: dark;
 
-    --m3-primary: #c3c8ff;
-    --m3-on-primary: #252b59;
-    --m3-primary-container: #3b4275;
-    --m3-on-primary-container: #e2e3ff;
+    /* Material Theme ZIP: css/dark.css palette; font token deliberately retained */
+    --m3-primary: rgb(93 225 215);
+    --m3-on-primary: rgb(0 55 52);
+    --m3-primary-container: rgb(57 197 187);
+    --m3-on-primary-container: rgb(0 77 73);
 
-    --m3-secondary: #c2c8e0;
-    --m3-on-secondary: #2b3048;
-    --m3-secondary-container: #3d435d;
-    --m3-on-secondary-container: #e0e2ff;
+    --m3-secondary: rgb(177 197 255);
+    --m3-on-secondary: rgb(16 45 103);
+    --m3-secondary-container: rgb(143 167 232);
+    --m3-on-secondary-container: rgb(33 59 117);
 
-    --m3-tertiary: #a9d9d2;
-    --m3-on-tertiary: #123733;
-    --m3-tertiary-container: #24504c;
-    --m3-on-tertiary-container: #c5f1e9;
+    --m3-tertiary: rgb(255 176 203);
+    --m3-on-tertiary: rgb(100 0 55);
+    --m3-tertiary-container: rgb(255 70 157);
+    --m3-on-tertiary-container: rgb(78 0 42);
 
-    --m3-error: #ffb4ab;
-    --m3-on-error: #690005;
-    --m3-error-container: #93000a;
-    --m3-on-error-container: #ffdad6;
+    --m3-error: rgb(255 180 171);
+    --m3-on-error: rgb(105 0 5);
+    --m3-error-container: rgb(147 0 10);
+    --m3-on-error-container: rgb(255 218 214);
 
-    --m3-background: #0b1728;
-    --m3-surface: #101d30;
-    --m3-surface-container-low: #132238;
-    --m3-surface-container: #192b42;
-    --m3-surface-container-high: #22364f;
-    --m3-surface-container-highest: #2c415b;
+    --m3-background: rgb(14 21 20);
+    --m3-surface: rgb(19 19 23);
+    --m3-surface-container-low: rgb(27 27 31);
+    --m3-surface-container: rgb(31 31 35);
+    --m3-surface-container-high: rgb(42 42 46);
+    --m3-surface-container-highest: rgb(53 52 56);
 
-    --m3-on-surface: #e5e9f5;
-    --m3-on-surface-variant: #c1c8da;
-    --m3-outline: rgba(194, 204, 232, 0.24);
-    --m3-outline-strong: rgba(194, 204, 232, 0.48);
-    --m3-outline-variant: rgba(194, 204, 232, 0.15);
+    --m3-on-surface: rgb(228 225 231);
+    --m3-on-surface-variant: rgb(193 199 204);
+    --m3-outline: rgb(139 146 150);
+    --m3-outline-strong: rgba(139, 146, 150, 0.70);
+    --m3-outline-variant: rgb(65 72 76);
 
-    --m3-state-hover: rgba(195, 200, 255, 0.08);
-    --m3-state-focus: rgba(195, 200, 255, 0.12);
-    --m3-state-pressed: rgba(195, 200, 255, 0.16);
-    --m3-primary-glow: rgba(153, 164, 255, 0.16);
+    --m3-state-hover: rgba(93, 225, 215, 0.08);
+    --m3-state-focus: rgba(93, 225, 215, 0.12);
+    --m3-state-pressed: rgba(93, 225, 215, 0.16);
+    --m3-primary-glow: rgba(85, 218, 208, 0.16);
 
     --m3-shape-small: 12px;
     --m3-shape-medium: 18px;
