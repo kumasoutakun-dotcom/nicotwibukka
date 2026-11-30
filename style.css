@@ -2461,10 +2461,14 @@ input#nickname,
    19. Material 3 Expressive — 統一カラーシステムと表面階層
    コメント描画・画面比率・投稿処理には触れず、UI層のみを更新
    ============================================================= */
+/* =============================================================
+   19. Material 3 — strict token roles, surface hierarchy and shapes
+   Palette source: uploaded Material Theme ZIP / css/dark.css
+   ============================================================= */
+
 :root {
     color-scheme: dark;
 
-    /* Material Theme ZIP: css/dark.css palette; font token deliberately retained */
     --m3-primary: rgb(93 225 215);
     --m3-on-primary: rgb(0 55 52);
     --m3-primary-container: rgb(57 197 187);
@@ -2487,6 +2491,9 @@ input#nickname,
 
     --m3-background: rgb(14 21 20);
     --m3-surface: rgb(19 19 23);
+    --m3-surface-dim: rgb(19 19 23);
+    --m3-surface-bright: rgb(57 57 61);
+    --m3-surface-container-lowest: rgb(14 14 17);
     --m3-surface-container-low: rgb(27 27 31);
     --m3-surface-container: rgb(31 31 35);
     --m3-surface-container-high: rgb(42 42 46);
@@ -2495,8 +2502,25 @@ input#nickname,
     --m3-on-surface: rgb(228 225 231);
     --m3-on-surface-variant: rgb(193 199 204);
     --m3-outline: rgb(139 146 150);
-    --m3-outline-strong: rgba(139, 146, 150, 0.70);
     --m3-outline-variant: rgb(65 72 76);
+    --m3-shadow: rgb(0 0 0);
+    --m3-scrim: rgb(0 0 0);
+
+    --m3-inverse-surface: rgb(228 225 231);
+    --m3-inverse-on-surface: rgb(48 48 52);
+    --m3-inverse-primary: rgb(0 106 100);
+    --m3-primary-fixed: rgb(117 247 236);
+    --m3-on-primary-fixed: rgb(0 32 30);
+    --m3-primary-fixed-dim: rgb(85 218 208);
+    --m3-on-primary-fixed-variant: rgb(0 80 75);
+    --m3-secondary-fixed: rgb(218 226 255);
+    --m3-on-secondary-fixed: rgb(0 25 71);
+    --m3-secondary-fixed-dim: rgb(177 197 255);
+    --m3-on-secondary-fixed-variant: rgb(43 68 127);
+    --m3-tertiary-fixed: rgb(255 217 227);
+    --m3-on-tertiary-fixed: rgb(62 0 32);
+    --m3-tertiary-fixed-dim: rgb(255 176 203);
+    --m3-on-tertiary-fixed-variant: rgb(141 0 79);
 
     --m3-state-hover: rgba(93, 225, 215, 0.08);
     --m3-state-focus: rgba(93, 225, 215, 0.12);
@@ -2504,492 +2528,314 @@ input#nickname,
     --m3-primary-glow: rgba(85, 218, 208, 0.16);
 
     --m3-shape-small: 12px;
-    --m3-shape-medium: 18px;
-    --m3-shape-large: 24px;
-    --m3-shape-extra-large: 30px;
-
-    --m3-elevation-1: 0 2px 5px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.16);
-    --m3-elevation-2: 0 6px 16px rgba(0, 0, 0, 0.27), 0 2px 4px rgba(0, 0, 0, 0.16);
-    --m3-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.42);
+    --m3-shape-card: 16px;
+    --m3-shape-fab: 16px;
+    --m3-shape-pill: 9999px;
 
     --m3-motion-standard: cubic-bezier(0.2, 0, 0, 1);
     --m3-motion-emphasized: cubic-bezier(0.2, 0, 0, 1.25);
     --m3-font-ui: 'k8x12S', sans-serif;
 }
 
+/* Base surfaces */
 html,
 body,
 #container {
-    background-color: var(--m3-background);
-}
-
-#twiArea {
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(94, 108, 190, 0.10), transparent 42%),
-        var(--m3-background);
+    background: var(--m3-background);
     color: var(--m3-on-surface);
-    font-family: var(--m3-font-ui);
 }
 
-#headerSection {
-    background:
-        radial-gradient(ellipse at 0% 0%, rgba(84, 110, 190, 0.12), transparent 58%),
-        var(--m3-background);
+#nicoArea,
+#headerSection,
+#formArea,
+#twiArea {
+    background: var(--m3-surface);
+    color: var(--m3-on-surface);
+}
+
+#headerSection h1 {
     color: var(--m3-on-surface);
 }
 
 #formArea {
-    background: linear-gradient(160deg, rgba(47, 62, 103, 0.15), transparent 72%);
     border-top: 1px solid var(--m3-outline-variant);
     font-family: var(--m3-font-ui);
 }
 
-#formArea label,
-#formArea button,
-#twiArea button,
-#twiArea input,
-#twiArea select,
-#twiArea textarea,
-#headerSection,
+/* Surface Container levels express hierarchy. No elevation shadows. */
 #topUsers,
 #replayPanel,
 #allUsers,
-#exportModalBox,
-.utility-sidebar-content {
-    font-family: var(--m3-font-ui);
-}
-
-#topUsers {
-    background:
-        linear-gradient(145deg, rgba(195, 200, 255, 0.13), transparent 62%),
-        var(--m3-surface-container-high);
-    border: 1px solid var(--m3-outline);
-    border-radius: 28px 28px 14px 28px;
+#tweetForm,
+#tweetStream .tweet,
+.tweet {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-card);
     color: var(--m3-on-surface);
-    box-shadow: var(--m3-elevation-1);
+    box-shadow: none !important;
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
-#topUsers h3,
-#allUsers h3,
-#replayPanel h3 {
-    color: var(--m3-on-surface);
-    font-family: var(--m3-font-ui);
-    font-weight: 700;
-}
-
-#topUsers li {
-    margin: 4px 0;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(8, 15, 32, 0.24);
-}
-
-#topUsers li:nth-child(1) {
-    color: #e4e5ff;
-    background: rgba(195, 200, 255, 0.16);
-}
-
-#topUsers li:nth-child(2) {
-    color: #dfe4f7;
-    background: rgba(194, 200, 224, 0.12);
-}
-
-#topUsers li:nth-child(3) {
-    color: #c8eee8;
-    background: rgba(169, 217, 210, 0.12);
+#topUsers,
+#allUsers,
+#tweetForm {
+    background: var(--m3-surface-container-low);
 }
 
 #replayPanel,
-#allUsers {
-    background:
-        linear-gradient(145deg, rgba(195, 200, 255, 0.075), transparent 58%),
-        var(--m3-surface-container);
-    border: 1px solid var(--m3-outline);
-    border-radius: 26px 26px 16px 26px;
-    color: var(--m3-on-surface);
-    box-shadow: var(--m3-elevation-1);
+#tweetStream .tweet,
+.tweet {
+    background: var(--m3-surface-container);
 }
 
-#allUsers li {
+.quote-card,
+#quotePreviewContainer,
+.log-comment {
     border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-card);
     background: var(--m3-surface-container-high);
-    color: var(--m3-on-surface-variant);
-    list-style: none;
-    transition:
-        background-color 180ms var(--m3-motion-standard),
-        border-color 180ms var(--m3-motion-standard),
-        transform 180ms var(--m3-motion-emphasized);
-}
-
-#allUsers li:nth-child(3n + 1) {
-    background: rgba(195, 200, 255, 0.11);
-}
-
-#allUsers li:nth-child(3n + 2) {
-    background: rgba(194, 200, 224, 0.10);
-}
-
-#allUsers li:nth-child(3n) {
-    background: rgba(169, 217, 210, 0.09);
-}
-
-/* 投稿フォームを独立したコンポーザー面として扱う */
-#tweetForm {
-    box-sizing: border-box;
-    padding: 14px;
-    border: 1px solid var(--m3-outline);
-    border-radius: 28px 28px 16px 28px;
-    background:
-        linear-gradient(145deg, rgba(195, 200, 255, 0.08), transparent 62%),
-        var(--m3-surface-container-low);
-    box-shadow: var(--m3-elevation-1);
-}
-
-#formArea input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
-#formArea select,
-#formArea textarea,
-#pollCreatorBox input[type="text"],
-#pollCreatorBox select {
-    box-sizing: border-box;
     color: var(--m3-on-surface);
-    background: var(--m3-surface-container-high);
-    border: 1px solid var(--m3-outline);
-    border-radius: 14px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.025);
-    font-family: var(--m3-font-ui);
-    transition:
-        background-color 180ms var(--m3-motion-standard),
-        border-color 180ms var(--m3-motion-standard),
-        box-shadow 180ms var(--m3-motion-standard);
+    box-shadow: none !important;
 }
 
-#formArea input::placeholder,
-#pollCreatorBox input::placeholder {
+/* Text fields and search fields */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select,
+textarea {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-small);
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface);
+    box-shadow: none;
+    font-family: var(--m3-font-ui);
+}
+
+input[type="search"],
+[role="search"] input {
+    border-radius: var(--m3-shape-pill);
+}
+
+input::placeholder,
+textarea::placeholder {
     color: var(--m3-on-surface-variant);
     opacity: 0.72;
 }
 
-#formArea input:focus,
-#formArea select:focus,
-#formArea textarea:focus,
-#pollCreatorBox input:focus,
-#pollCreatorBox select:focus {
-    background: var(--m3-surface-container-highest);
+input:focus,
+select:focus,
+textarea:focus {
     border-color: var(--m3-primary);
     outline: none;
-    box-shadow: 0 0 0 3px var(--m3-primary-glow);
+    box-shadow: none;
 }
 
-.form-field label,
-#colorPickerContainer label {
-    color: var(--m3-on-surface-variant);
-    font-size: 0.88em;
+input[type="color"] {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-small);
 }
 
-#colorPickerContainer input[type="color"] {
-    border: 2px solid var(--m3-outline);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-button:not(.toggle-text-button):not(.log-toggle-link),
+/* Buttons use capsule shapes. The settings launcher is the 16px FAB exception. */
+button,
 .export-option-btn,
 #exportModalCancel {
-    min-height: 42px;
-    border: 1px solid transparent;
-    border-radius: 18px;
-    font-family: var(--m3-font-ui);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    border-radius: var(--m3-shape-pill);
+    box-shadow: none !important;
     transition:
         background-color 180ms var(--m3-motion-standard),
         color 180ms var(--m3-motion-standard),
         border-color 180ms var(--m3-motion-standard),
-        box-shadow 180ms var(--m3-motion-standard),
-        transform 180ms var(--m3-motion-emphasized),
-        filter 180ms var(--m3-motion-standard);
+        transform 140ms var(--m3-motion-standard);
+}
+
+button:not(.toggle-text-button):not(.log-toggle-link) {
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface);
+    border-color: var(--m3-outline-variant);
 }
 
 button:disabled,
 button:disabled:hover {
     opacity: 0.48;
-    filter: none;
-    box-shadow: none;
     cursor: not-allowed;
+    box-shadow: none !important;
 }
 
 button[type="submit"] {
     background: var(--m3-primary);
     color: var(--m3-on-primary);
-    border-color: transparent;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.20);
+    border-color: var(--m3-primary);
 }
 
 #clearInputBtn {
-    background: var(--m3-secondary-container);
-    color: var(--m3-on-secondary-container);
+    background: var(--m3-tertiary-container);
+    color: var(--m3-on-tertiary-container);
     border: 1px solid var(--m3-outline-variant);
 }
 
 #pollCreatorButton {
-    background: var(--m3-tertiary-container);
-    color: var(--m3-on-tertiary-container);
-    border: 1px solid rgba(169, 217, 210, 0.25);
-    border-radius: 999px;
-    min-height: 42px;
-    padding: 8px 16px;
-}
-
-#feedTabs {
-    gap: 5px;
-    padding: 5px;
-    border: 1px solid var(--m3-outline-variant);
-    border-radius: 24px;
-    background: var(--m3-surface-container-low);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.20);
-}
-
-.feed-tab {
-    min-height: 44px;
-    padding: 8px 12px;
-    border: 1px solid transparent;
-    border-radius: 19px;
-    background: transparent;
-    color: var(--m3-on-surface-variant);
-    font-family: var(--m3-font-ui);
-    font-weight: 600;
-    box-shadow: none;
-}
-
-.feed-tab.active-tab {
-    background: var(--m3-primary-container);
-    color: var(--m3-on-primary-container);
-    border-color: rgba(195, 200, 255, 0.20);
-    box-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.10);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .feed-tab:not(.active-tab):hover {
-        background: var(--m3-state-hover);
-        color: var(--m3-on-surface);
-    }
-
-    #allUsers li:hover {
-        border-color: var(--m3-outline);
-        transform: translateY(-1px);
-    }
-}
-
-.feed-tab:active {
-    background: var(--m3-state-pressed);
-    transform: scale(0.97);
-}
-
-.tweet {
-    border: 1px solid var(--m3-outline);
-    border-radius: 24px 24px 15px 24px;
-    background:
-        linear-gradient(145deg, rgba(195, 200, 255, 0.055), transparent 58%),
-        var(--m3-surface-container);
-    color: var(--m3-on-surface);
-    box-shadow: var(--m3-elevation-1);
-    transition:
-        border-color 180ms var(--m3-motion-standard),
-        background-color 180ms var(--m3-motion-standard),
-        box-shadow 220ms var(--m3-motion-standard),
-        transform 220ms var(--m3-motion-emphasized);
-}
-
-.tweet:focus-within {
-    border-color: var(--m3-outline-strong);
-    box-shadow: var(--m3-elevation-2), 0 0 0 1px var(--m3-primary-glow);
-}
-
-.quote-card,
-#quotePreviewContainer {
-    border: 1px solid var(--m3-outline-variant);
-    border-radius: 18px 18px 12px 18px;
-    background: var(--m3-surface-container-high);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.025);
-}
-
-.quote-card {
-    border-left: 3px solid var(--m3-primary);
-}
-
-.quote-card-header,
-.quote-preview-header {
-    color: var(--m3-primary);
-}
-
-.quote-card-body,
-.quote-preview-body {
-    color: var(--m3-on-surface-variant);
-}
-
-.tweet-meta-timestamp,
-.equal-rank-info {
-    color: var(--m3-on-surface-variant);
-}
-
-.tweet-meta-actions .reaction-btn,
-.tweet-meta-actions .requote-btn,
-.quote-card-actions button,
-.quote-card .quote-card-actions button {
-    background: var(--m3-surface-container-highest);
-    color: var(--m3-on-surface-variant);
-    border: 1px solid var(--m3-outline-variant);
-    box-shadow: none;
-}
-
-.tweet-meta-actions .reaction-btn:active,
-.tweet-meta-actions .requote-btn:active,
-.quote-card-actions button:active {
-    background: var(--m3-state-pressed);
-    transform: scale(0.94);
-}
-
-#usageWarning {
-    border: 1px solid rgba(255, 180, 171, 0.28);
-    border-radius: 18px;
-    background: rgba(147, 0, 10, 0.36);
-    color: #ffdad6;
-}
-
-#connectionStatus {
-    border: 1px solid rgba(255, 180, 171, 0.30);
-    border-radius: 18px !important;
-    background: rgba(147, 0, 10, 0.30) !important;
-    color: #ffdad6 !important;
-}
-
-#toggleLogDisplayContainer,
-#toggleSpeechContainer,
-#toggleRainbowContainer,
-#concurrentUsers {
-    border: 1px solid var(--m3-outline);
-    border-radius: 20px;
-    background: rgba(24, 43, 66, 0.90);
-    color: var(--m3-on-surface);
-    box-shadow: var(--m3-elevation-2);
-    backdrop-filter: blur(18px) saturate(1.25);
-    -webkit-backdrop-filter: blur(18px) saturate(1.25);
-}
-
-#utilitySidebarToggle {
-    border-color: var(--m3-outline);
-    border-radius: 18px;
-    background: rgba(34, 54, 79, 0.94);
-    color: var(--m3-primary);
-    box-shadow: var(--m3-elevation-2);
-}
-
-.utility-sidebar-content {
-    border-color: var(--m3-outline);
-    border-radius: 24px 24px 16px 24px;
-    background: rgba(19, 34, 56, 0.96);
-    box-shadow: var(--m3-elevation-3);
-}
-
-#utilitySidebar #toggleLogDisplayContainer,
-#utilitySidebar #toggleSpeechContainer,
-#utilitySidebar #toggleRainbowContainer {
-    border: 1px solid transparent;
-    background: var(--m3-surface-container-high);
-}
-
-#exportModal {
-    background: rgba(3, 8, 18, 0.72);
-    backdrop-filter: blur(8px) saturate(1.1);
-    -webkit-backdrop-filter: blur(8px) saturate(1.1);
-}
-
-#exportModalBox {
-    border: 1px solid var(--m3-outline);
-    border-radius: 30px 30px 18px 30px;
-    background:
-        linear-gradient(145deg, rgba(195, 200, 255, 0.10), transparent 62%),
-        var(--m3-surface-container-high);
-    color: var(--m3-on-surface);
-    box-shadow: var(--m3-elevation-3);
-}
-
-.export-option-btn {
-    background: var(--m3-primary-container);
-    color: var(--m3-on-primary-container);
-    border-color: rgba(195, 200, 255, 0.18);
-    text-align: left;
-}
-
-.export-option-btn:hover:not(:disabled) {
-    background: #4a5286;
-}
-
-#exportModalCancel {
     background: var(--m3-secondary-container);
     color: var(--m3-on-secondary-container);
-    border-color: var(--m3-outline-variant);
+    border: 1px solid var(--m3-outline-variant);
 }
 
-#replayPanel input[type="number"],
-#replayPanel input[type="file"] {
-    border-color: var(--m3-outline);
+#pollCreatorButton:disabled {
     background: var(--m3-surface-container-high);
-    color: var(--m3-on-surface);
+    color: var(--m3-on-surface-variant);
 }
 
-#replayPanel input[type="range"]::-webkit-slider-runnable-track,
-#replayPanel input[type="range"]::-moz-range-track {
-    background: var(--m3-surface-container-highest);
-}
-
-#replayPanel input[type="range"]::-webkit-slider-thumb,
-#replayPanel input[type="range"]::-moz-range-thumb {
-    border-color: var(--m3-primary);
-    background: var(--m3-surface-container);
-}
-
-#replayStartBtn {
+#replayStartBtn,
+#replayTxtStartBtn {
     background: var(--m3-primary-container);
     color: var(--m3-on-primary-container);
-    border-color: var(--m3-outline-variant);
-}
-
-#replayTxtStartBtn {
-    background: var(--m3-tertiary-container);
-    color: var(--m3-on-tertiary-container);
-    border-color: rgba(169, 217, 210, 0.22);
+    border: 1px solid var(--m3-outline-variant);
 }
 
 #replayStopBtn {
     background: var(--m3-secondary-container);
     color: var(--m3-on-secondary-container);
+    border: 1px solid var(--m3-outline-variant);
+}
+
+/* Navigation selection uses the secondary-container indicator. */
+#feedTabs {
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-pill);
+    background: var(--m3-surface-container-low);
+    box-shadow: none;
+}
+
+.feed-tab {
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: var(--m3-shape-pill);
+    background: transparent;
+    color: var(--m3-on-surface-variant);
+    box-shadow: none !important;
+}
+
+.feed-tab.active-tab {
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+    border-color: transparent;
+    box-shadow: none !important;
+}
+
+#utilitySidebarToggle {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-fab);
+    background: var(--m3-surface-container-high);
+    color: var(--m3-primary);
+    box-shadow: none !important;
+}
+
+#utilitySidebarToggle[aria-expanded="true"] {
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+}
+
+.utility-sidebar-content {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-card);
+    background: var(--m3-surface-container);
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#utilitySidebar #toggleLogDisplayContainer,
+#utilitySidebar #toggleSpeechContainer,
+#utilitySidebar #toggleRainbowContainer,
+#toggleLogDisplayContainer,
+#toggleSpeechContainer,
+#toggleRainbowContainer,
+#concurrentUsers {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-card);
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface);
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#utilitySidebar #toggleLogDisplayContainer label,
+#utilitySidebar #toggleSpeechContainer label,
+#utilitySidebar #toggleRainbowContainer label {
+    color: var(--m3-on-surface);
+}
+
+#allUsers li,
+#topUsers li {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-pill);
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface-variant);
+}
+
+#logContainer {
+    background: var(--m3-surface-container-lowest);
+    color: var(--m3-on-surface);
 }
 
 #replayStatus {
-    background: rgba(10, 19, 34, 0.44);
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-small);
+    background: var(--m3-surface-container-lowest);
     color: var(--m3-on-surface-variant);
+}
+
+#usageWarning,
+#connectionStatus {
+    border: 1px solid var(--m3-error);
+    border-radius: var(--m3-shape-card);
+    background: var(--m3-error-container) !important;
+    color: var(--m3-on-error-container) !important;
+}
+
+#exportModal {
+    background: var(--m3-surface-dim);
+}
+
+#exportModalBox {
+    border: 1px solid var(--m3-outline-variant);
+    border-radius: var(--m3-shape-card);
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface);
+    box-shadow: none !important;
+}
+
+.export-option-btn {
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
     border: 1px solid var(--m3-outline-variant);
 }
 
-.log-comment {
+#exportModalCancel {
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
     border: 1px solid var(--m3-outline-variant);
-    border-radius: 18px 18px 12px 18px;
-    background: var(--m3-surface-container);
-}
-
-.log-user {
-    color: var(--m3-tertiary);
 }
 
 #adminPanel .credit {
-    color: rgba(229, 233, 245, 0.48);
+    color: var(--m3-on-surface-variant);
 }
 
-#adminPanel .credit a {
+#adminPanel .credit a,
+.quote-card-header,
+.quote-preview-header,
+.log-user {
     color: var(--m3-primary);
+}
+
+.quote-card-body,
+.quote-preview-body,
+.tweet-meta-timestamp,
+.equal-rank-info {
+    color: var(--m3-on-surface-variant);
 }
 
 a:focus-visible,
@@ -3001,22 +2847,7 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    #topUsers,
-    #replayPanel,
-    #allUsers,
-    .tweet,
-    .feed-tab,
-    .tweet-meta-actions .reaction-btn,
-    .tweet-meta-actions .requote-btn,
-    #allUsers li {
-        transition: none !important;
-        transform: none !important;
-    }
-}
-
-
-/* 投稿本文・投稿者名と、入力中の本文/名前は従来のフォント構成を維持 */
+/* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
 #formArea input#comment,
 #formArea input#nickname {
     font-family: 'Akshar', 'GenZenGothicKaiC', sans-serif;
