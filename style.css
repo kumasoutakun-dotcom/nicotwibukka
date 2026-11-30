@@ -2513,7 +2513,7 @@ input#nickname,
 
     --m3-motion-standard: cubic-bezier(0.2, 0, 0, 1);
     --m3-motion-emphasized: cubic-bezier(0.2, 0, 0, 1.25);
-    --m3-font-ui: 'GenZenGothicKaiC', 'Noto Sans JP', sans-serif;
+    --m3-font-ui: 'k8x12S', sans-serif;
 }
 
 html,
@@ -3012,4 +3012,11 @@ textarea:focus-visible {
         transition: none !important;
         transform: none !important;
     }
+}
+
+
+/* 投稿本文・投稿者名と、入力中の本文/名前は従来のフォント構成を維持 */
+#formArea input#comment,
+#formArea input#nickname {
+    font-family: 'Akshar', 'GenZenGothicKaiC', sans-serif;
 }
