@@ -77,10 +77,10 @@ nicknameInput.addEventListener('input', (e) => {
 });
 
  
-// 投稿フォームの入力文字も、選択中の投稿カラー／フォントに合わせてプレビューする。
-// 投稿フォーム内の文字色は常に黒にし、投稿時のフォント設定との一致は維持する。
+// 投稿フォームの入力文字色を投稿者名欄と統一し、投稿用のフォント設定は維持する。
 function updateCommentInputAppearance() {
     const colorMode = predefinedColorSelect.value;
+    const authorNameColor = getComputedStyle(nicknameInput).color;
     const inputs = [
         document.getElementById('comment'),
         document.getElementById('comment_part1'),
@@ -89,8 +89,8 @@ function updateCommentInputAppearance() {
 
     inputs.forEach(input => {
         input.classList.remove('comment-input-rainbow');
-        input.style.color = '#000000';
-        input.style.webkitTextFillColor = '#000000';
+        input.style.color = authorNameColor;
+        input.style.webkitTextFillColor = authorNameColor;
         input.style.backgroundImage = 'none';
         input.style.backgroundClip = 'border-box';
         input.style.webkitBackgroundClip = 'border-box';
