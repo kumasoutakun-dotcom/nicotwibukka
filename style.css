@@ -2928,7 +2928,8 @@ textarea:focus-visible {
     border-left: 0;
     border-radius: 12px;
     padding-left: 14px;
-    box-shadow: inset 4px 0 0 0 var(--m3-primary);
+    /* Earlier M3 surface rule uses box-shadow:none !important; override it here. */
+    box-shadow: inset 4px 0 0 0 var(--m3-primary) !important;
 }
 
 
