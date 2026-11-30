@@ -2923,26 +2923,15 @@ textarea:focus-visible {
 
 /* Quoted-post card: clipped 12px corners with an accent that tapers into them. */
 .quote-card {
-    position: relative;
     overflow: hidden;
     border: 1px solid var(--m3-outline-variant);
     border-left: 0;
     border-radius: 12px;
     padding-left: 14px;
+    box-shadow: inset 4px 0 0 0 var(--m3-primary);
 }
 
-.quote-card::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    border-radius: 12px 0 0 12px;
-    background: var(--m3-primary);
-    pointer-events: none;
-}
+
 
 /* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
 #formArea input#comment,
@@ -2966,6 +2955,7 @@ textarea:focus-visible {
 
 #formArea input#comment::placeholder {
     color: var(--m3-on-surface);
+    -webkit-text-fill-color: var(--m3-on-surface);
     opacity: 1;
 }
 
