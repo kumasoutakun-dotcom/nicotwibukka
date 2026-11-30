@@ -80,7 +80,13 @@ nicknameInput.addEventListener('input', (e) => {
 // 投稿フォームの入力文字色を投稿者名欄と統一し、投稿用のフォント設定は維持する。
 function updateCommentInputAppearance() {
     const colorMode = predefinedColorSelect.value;
-    const authorNameColor = getComputedStyle(nicknameInput).color;
+    const authorNameStyle = getComputedStyle(nicknameInput);
+    const authorNameColor = authorNameStyle.color;
+    const computedTextFill = authorNameStyle.webkitTextFillColor;
+    const authorNameTextFillColor =
+        !computedTextFill || computedTextFill.toLowerCase() === 'currentcolor'
+            ? authorNameColor
+            : computedTextFill;
     const inputs = [
         document.getElementById('comment'),
         document.getElementById('comment_part1'),
@@ -89,8 +95,9 @@ function updateCommentInputAppearance() {
 
     inputs.forEach(input => {
         input.classList.remove('comment-input-rainbow');
-        input.style.color = authorNameColor;
-        input.style.webkitTextFillColor = authorNameColor;
+        // Use the author field's rendered foreground and force it above competing CSS rules.
+        input.style.setProperty('color', authorNameColor, 'important');
+        input.style.setProperty('-webkit-text-fill-color', authorNameTextFillColor, 'important');
         input.style.backgroundImage = 'none';
         input.style.backgroundClip = 'border-box';
         input.style.webkitBackgroundClip = 'border-box';
