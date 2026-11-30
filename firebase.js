@@ -607,9 +607,24 @@ if (predefinedColorSelect.value === 'rainbow') {
       const tabPollBtn = document.getElementById('tabPollBtn');
       const pollTabContent = document.getElementById('pollTabContent');
       const twiArea = document.getElementById('twiArea');
-      if (tabNewBtn) tabNewBtn.classList.toggle('active-tab', tab === 'new');
-      if (tabTrendBtn) tabTrendBtn.classList.toggle('active-tab', tab === 'trend');
-      if (tabPollBtn) tabPollBtn.classList.toggle('active-tab', tab === 'polls');
+      if (tabNewBtn) {
+          const selected = tab === 'new';
+          tabNewBtn.classList.toggle('active-tab', selected);
+          if (selected) tabNewBtn.setAttribute('aria-current', 'page');
+          else tabNewBtn.removeAttribute('aria-current');
+      }
+      if (tabTrendBtn) {
+          const selected = tab === 'trend';
+          tabTrendBtn.classList.toggle('active-tab', selected);
+          if (selected) tabTrendBtn.setAttribute('aria-current', 'page');
+          else tabTrendBtn.removeAttribute('aria-current');
+      }
+      if (tabPollBtn) {
+          const selected = tab === 'polls';
+          tabPollBtn.classList.toggle('active-tab', selected);
+          if (selected) tabPollBtn.setAttribute('aria-current', 'page');
+          else tabPollBtn.removeAttribute('aria-current');
+      }
       if (pollTabContent) pollTabContent.hidden = tab !== 'polls';
       if (twiArea) twiArea.classList.toggle('polls-tab-active', tab === 'polls');
       if (tweetStream) tweetStream.style.display = tab === 'polls' ? 'none' : '';
