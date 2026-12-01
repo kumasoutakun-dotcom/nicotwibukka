@@ -227,7 +227,42 @@
       font-size: clamp(15px, 2vw, 22px);
       font-weight: 700;
     }
-    .poll-tab-card { display: grid; }
+    .poll-tab-card {
+      display: grid;
+      /* 通常投稿(.tweet)の auto 1fr を投票カード内で安全な2列に上書き。
+         日時欄の長い文字列が列の最小幅を押し広げるのを防ぐ。 */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .poll-tab-card .tweet-meta-timestamp {
+      min-width: 0;
+      max-width: 100%;
+      justify-self: stretch;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+    .poll-tab-card .poll-tab-content {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .poll-tab-card .poll-tab-options {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .poll-tab-card .poll-tab-option {
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .poll-tab-card .poll-tab-bar {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
     .poll-tab-card .tweet-meta-namegroup { min-width: 0; }
     .poll-tab-card .poll-tab-number {
       display: inline-block;
