@@ -105,10 +105,6 @@ function updateCommentInputAppearance() {
             );
             input.style.setProperty('--md-outlined-text-field-input-text-font', textFont);
             input.style.setProperty(
-                '--md-outlined-text-field-input-text-weight',
-                colorMode === 'split_custom' ? '900' : '400'
-            );
-            input.style.setProperty(
                 '--md-outlined-text-field-label-text-color',
                 'var(--md-sys-color-on-surface-variant)'
             );
