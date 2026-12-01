@@ -197,18 +197,4 @@
 }
 
 
-// 表示設定サイドバーの開閉（各機能の既存チェックボックス動作はそのまま維持）
-const utilitySidebarToggle = document.getElementById('utilitySidebarToggle');
-const utilitySidebarContent = document.getElementById('utilitySidebarContent');
-if (utilitySidebarToggle && utilitySidebarContent) {
-    utilitySidebarToggle.addEventListener('click', () => {
-        const isOpening = utilitySidebarContent.hidden;
-        utilitySidebarContent.hidden = !isOpening;
-        utilitySidebarToggle.setAttribute('aria-expanded', String(isOpening));
-        utilitySidebarToggle.setAttribute(
-            'aria-label',
-            isOpening ? '表示設定を閉じる' : '表示設定を開く'
-        );
-        // Keep the slotted Material Web FAB icon intact; the expanded state is reflected by aria-expanded.
-    });
-}
+// 表示設定サイドバーの開閉イベントは app-loader.js で登録する。
