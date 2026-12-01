@@ -623,7 +623,15 @@ if (predefinedColorSelect.value === 'rainbow') {
       const tabPollBtn = document.getElementById('tabPollBtn');
       const feedTabs = document.getElementById('feedTabs');
       const pollTabContent = document.getElementById('pollTabContent');
+      const tweetStreamPanel = document.getElementById('tweetStream');
       const twiArea = document.getElementById('twiArea');
+
+      if (tweetStreamPanel) {
+          tweetStreamPanel.setAttribute(
+              'aria-labelledby',
+              tab === 'trend' ? 'tabTrendBtn' : 'tabNewBtn'
+          );
+      }
 
       const selectedTabIndex = { new: 0, trend: 1, polls: 2 }[tab];
       if (feedTabs && selectedTabIndex !== undefined) {
