@@ -2986,32 +2986,18 @@ textarea:focus-visible {
 }
 
 
-/* 投稿本文・投稿者名と、入力中の本文/名前のフォント構成は維持 */
-#formArea input#comment,
-#formArea input#nickname {
-    font-family: 'Akshar', 'GenZenGothicKaiC', sans-serif;
+/* 投稿本文と投稿者名は同じSystem color roleを使用。投稿本文のフォント切替はfirebase.jsで制御する。 */
+#tweetForm #comment,
+#tweetForm #nickname {
+    --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
+    --md-outlined-text-field-input-text-font: var(--md-sys-typescale-body-large-font);
 }
 
-/* The submit action and file replay action share one Material 3 color role. */
-#formArea button[type="submit"],
+/* 投稿ボタンとファイル再生ボタンは同じMaterial Web component tokenを共有する。 */
+#tweetForm md-filled-button[type="submit"],
 #replayTxtStartBtn {
-    background: var(--m3-primary-container);
-    color: var(--m3-on-primary-container);
-    border-color: var(--m3-outline-variant);
-}
-
-/* Comment and author-name fields share the same foreground, including placeholder text. */
-#formArea input#comment,
-#formArea input#nickname {
-    color: var(--m3-on-surface) !important;
-    -webkit-text-fill-color: var(--m3-on-surface) !important;
-}
-
-#formArea input#comment::placeholder,
-#formArea input#nickname::placeholder {
-    color: currentColor !important;
-    -webkit-text-fill-color: currentColor !important;
-    opacity: 1 !important;
+    --md-filled-button-container-color: var(--md-sys-color-primary-container);
+    --md-filled-button-label-text-color: var(--md-sys-color-on-primary-container);
 }
 
 
@@ -3121,4 +3107,165 @@ md-outlined-button {
     --md-filled-tonal-button-label-text-font: var(--md-sys-typescale-label-large-font);
     --md-filled-tonal-button-disabled-container-color: var(--md-sys-color-surface-container-high);
     --md-filled-tonal-button-disabled-label-text-color: var(--md-sys-color-on-surface-variant);
+}
+
+
+/* =============================================================
+   Material Web: shared component tokens for the remaining controls
+   ============================================================= */
+
+:root {
+    --md-ref-typeface-brand: 'k8x12S', sans-serif;
+    --md-ref-typeface-plain: 'k8x12S', sans-serif;
+}
+
+/* Filled / tonal / outlined actions use official component tokens. */
+md-filled-tonal-button {
+    --md-filled-tonal-button-container-color: var(--md-sys-color-primary-container);
+    --md-filled-tonal-button-container-shape: var(--md-sys-shape-corner-full);
+    --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-primary-container);
+    --md-filled-tonal-button-label-text-font: var(--md-sys-typescale-label-large-font);
+    --md-filled-tonal-button-label-text-size: 24px;
+}
+md-outlined-button {
+    --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+    --md-outlined-button-outline-color: var(--md-sys-color-outline-variant);
+    --md-outlined-button-label-text-color: var(--md-sys-color-on-surface);
+    --md-outlined-button-label-text-font: var(--md-sys-typescale-label-large-font);
+    --md-outlined-button-label-text-size: 24px;
+}
+#tweetForm #clearInputBtn {
+    --md-outlined-button-label-text-color: var(--md-sys-color-tertiary);
+}
+#pollCreatorButton {
+    --md-filled-tonal-button-container-color: var(--md-sys-color-secondary-container);
+    --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Split fields and poll composer fields are Material Web text fields as well. */
+#tweetForm #splitInputContainer md-outlined-text-field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    --md-outlined-text-field-container-shape: var(--md-sys-shape-corner-small);
+    --md-outlined-text-field-outline-color: var(--md-sys-color-outline-variant);
+    --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
+    --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
+    --md-outlined-text-field-input-text-font: var(--md-sys-typescale-body-large-font);
+}
+#pollCreatorModal md-outlined-text-field,
+#pollCreatorModal md-outlined-select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    --md-outlined-text-field-container-shape: var(--md-sys-shape-corner-small);
+    --md-outlined-text-field-outline-color: var(--md-sys-color-outline-variant);
+    --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
+    --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
+    --md-outlined-text-field-input-text-font: var(--md-sys-typescale-body-large-font);
+    --md-outlined-text-field-label-text-font: var(--md-sys-typescale-label-large-font);
+    --md-outlined-select-text-field-container-shape: var(--md-sys-shape-corner-small);
+    --md-outlined-select-text-field-outline-color: var(--md-sys-color-outline-variant);
+    --md-outlined-select-text-field-input-text-color: var(--md-sys-color-on-surface);
+    --md-outlined-select-text-field-input-text-font: var(--md-sys-typescale-label-large-font);
+}
+#pollCreatorModal .poll-choice-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#pollCreatorModal .poll-choice-row md-outlined-text-field {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+#pollCreatorModal .poll-choice-row .poll-choice-remove {
+    flex: 0 0 auto;
+}
+
+/* Checkboxes, slider, and FAB are native Material Web controls. */
+md-checkbox {
+    --md-checkbox-selected-container-color: var(--md-sys-color-primary);
+    --md-checkbox-selected-icon-color: var(--md-sys-color-on-primary);
+    --md-checkbox-outline-color: var(--md-sys-color-outline);
+}
+md-slider {
+    --md-slider-active-track-color: var(--md-sys-color-primary);
+    --md-slider-inactive-track-color: var(--md-sys-color-surface-container-highest);
+    --md-slider-handle-color: var(--md-sys-color-primary);
+    --md-slider-active-track-shape: var(--md-sys-shape-corner-full);
+    --md-slider-inactive-track-shape: var(--md-sys-shape-corner-full);
+}
+md-fab {
+    --md-fab-container-color: var(--md-sys-color-surface-container-high);
+    --md-fab-container-shape: var(--md-sys-shape-corner-medium);
+    --md-fab-icon-color: var(--md-sys-color-primary);
+}
+md-fab[size="small"] {
+    --md-fab-small-container-shape: var(--md-sys-shape-corner-medium);
+}
+
+/* Keep the former icon-backplate treatment inside official primary tabs. */
+#feedTabs .feed-tab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+    background: transparent;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+#feedTabs .feed-tab-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+#feedTabs md-primary-tab[active] .feed-tab-icon {
+    color: var(--md-sys-color-on-secondary-container);
+    background: var(--md-sys-color-secondary-container);
+}
+
+/* Replay controls */
+#replayPanel md-outlined-text-field {
+    width: 78px;
+    --md-outlined-text-field-container-shape: var(--md-sys-shape-corner-small);
+    --md-outlined-text-field-input-text-font: var(--md-sys-typescale-label-large-font);
+    --md-outlined-text-field-input-text-size: 18px;
+}
+#replayPanel md-slider {
+    flex: 0 1 110px;
+    width: 110px;
+    min-width: 76px;
+}
+#replayPanel md-filled-tonal-button,
+#replayPanel md-outlined-button,
+#exportModalBox md-filled-tonal-button,
+#exportModalBox md-outlined-button,
+#adminPanel md-filled-tonal-button {
+    --md-filled-tonal-button-container-shape: var(--md-sys-shape-corner-full);
+    --md-filled-tonal-button-label-text-font: var(--md-sys-typescale-label-large-font);
+    --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+    --md-outlined-button-label-text-font: var(--md-sys-typescale-label-large-font);
+    min-height: 40px;
+}
+#exportModalBox md-filled-tonal-button {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+#exportModalBox #exportModalCancel {
+    align-self: stretch;
+}
+
+/* Compact utility switches retain their text labels and hit areas. */
+.utility-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface);
+}
+.utility-checkbox-label md-checkbox {
+    flex: 0 0 auto;
 }
