@@ -22,3 +22,23 @@
 #feedTabs md-primary-tab {
     --md-primary-tab-label-text-size: 24px;
 }
+
+/* UI微調整 */
+#utilitySidebarToggle svg[slot="icon"] {
+    display: block;
+    transform: translate(-1px, -1px);
+}
+
+#tweetForm md-outlined-text-field#nickname {
+    --md-outlined-text-field-container-height: 44px;
+}
+
+#tweetForm #clearInputBtn,
+#replayPanel #replayStartBtn,
+#replayPanel #replayTxtStartBtn,
+#replayPanel #replayStopBtn {
+    --md-outlined-button-container-shape: 9999px;
+    --md-filled-tonal-button-container-shape: 9999px;
+    --md-outlined-button-container-shape: 9999px;
+    border-radius: 9999px;
+}
