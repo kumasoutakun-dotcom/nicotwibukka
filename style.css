@@ -2124,6 +2124,14 @@ textarea {
 #utilitySidebarToggle[aria-expanded="true"] svg {
     transform: rotate(45deg);
 }
+
+/* Material Web's FAB owns its visible surface inside Shadow DOM. */
+#utilitySidebarToggle {
+    --md-fab-container-color: var(--md-sys-color-surface-container-high);
+    --md-fab-icon-color: var(--md-sys-color-primary);
+    --md-fab-container-shape: var(--md-sys-shape-corner-medium);
+    --md-fab-small-container-shape: var(--md-sys-shape-corner-medium);
+}
 .utility-sidebar-content {
     display: flex;
     flex-direction: column;
