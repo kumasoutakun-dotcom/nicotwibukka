@@ -2112,27 +2112,17 @@ textarea {
     font-family: 'k8x12S', sans-serif;
 }
 #utilitySidebarToggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    flex: 0 0 44px;
     width: 44px;
     min-width: 44px;
     height: 44px;
     min-height: 44px;
-    padding: 0;
-    border: 1px solid var(--m3-outline, rgba(255,255,255,.28));
-    border-radius: 16px;
-    background: rgba(26, 58, 90, .94);
-    color: #fff;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,.28), inset 0 1px 1px rgba(255,255,255,.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 }
-#utilitySidebarToggle:active {
-    transform: scale(.94);
+#utilitySidebarToggle svg {
+    transition: transform 180ms var(--m3-motion-standard, ease);
+}
+#utilitySidebarToggle[aria-expanded="true"] svg {
+    transform: rotate(45deg);
 }
 .utility-sidebar-content {
     display: flex;
@@ -2444,10 +2434,10 @@ textarea {
 
 /* GenZenGothicKaiCを維持する領域：
    投稿本文・投稿者名・引用元本文・投票題名/選択肢・入力中の投稿本文/名前 */
-input#comment,
-input#nickname,
+#tweetForm #comment,
+#tweetForm #nickname,
 #pollCreatorBox #pollTitle,
-#pollCreatorBox .poll-choice-row input,
+#pollCreatorBox .poll-choice-row md-outlined-text-field,
 .tweet .tweet-text-content:not(.dot-font),
 .quote-preview-body,
 .quote-card-body,
@@ -2803,19 +2793,6 @@ button[type="submit"] {
 }
 
 .feed-tab.active-tab .feed-tab-icon {
-    background: var(--m3-secondary-container);
-    color: var(--m3-on-secondary-container);
-}
-
-#utilitySidebarToggle {
-    border: 1px solid var(--m3-outline-variant);
-    border-radius: var(--m3-shape-fab);
-    background: var(--m3-surface-container-high);
-    color: var(--m3-primary);
-    box-shadow: none !important;
-}
-
-#utilitySidebarToggle[aria-expanded="true"] {
     background: var(--m3-secondary-container);
     color: var(--m3-on-secondary-container);
 }
