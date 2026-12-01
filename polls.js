@@ -525,7 +525,7 @@
     </div>`;
   document.documentElement.appendChild(modal);
 
-  const createButton = document.createElement('button');
+  const createButton = document.createElement('md-filled-tonal-button');
   createButton.type = 'button';
   createButton.id = 'pollCreatorButton';
   createButton.textContent = '＋ 投票を作成';
