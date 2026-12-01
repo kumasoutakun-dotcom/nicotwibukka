@@ -21,7 +21,7 @@
   const auth = firebase.auth();
   const db = firebase.database();
   const concurrentUsersDiv = document.getElementById('concurrentUsers');
-  const submitButton = form.querySelector('button[type="submit"]'); 
+  const submitButton = form.querySelector('md-filled-button[type="submit"], button[type="submit"]'); 
   const usageWarningDiv = document.getElementById('usageWarning');
   const totalTweetCountRef = db.ref('config/totalTweetCount'); // 累計コメント番号（削除されても増え続ける）
   // --- バージョンチェック関連の追加 ---
@@ -77,16 +77,15 @@ nicknameInput.addEventListener('input', (e) => {
 });
 
  
-// 投稿フォームの入力文字色を投稿者名欄と統一し、投稿用のフォント設定は維持する。
+// 投稿本文欄はMaterial Webのコンポーネントトークンで投稿者名欄と同じ色に統一する。
+// 分割入力欄は従来のネイティブinputなので通常のCSSプロパティを使う。
 function updateCommentInputAppearance() {
     const colorMode = predefinedColorSelect.value;
-    const authorNameStyle = getComputedStyle(nicknameInput);
-    const authorNameColor = authorNameStyle.color;
-    const computedTextFill = authorNameStyle.webkitTextFillColor;
-    const authorNameTextFillColor =
-        !computedTextFill || computedTextFill.toLowerCase() === 'currentcolor'
-            ? authorNameColor
-            : computedTextFill;
+    const textFont = colorMode === 'dot'
+        ? "'k8x12S', sans-serif"
+        : colorMode === 'split_custom'
+            ? "serif"
+            : "'Akshar', 'GenZenGothicKaiC', sans-serif";
     const inputs = [
         document.getElementById('comment'),
         document.getElementById('comment_part1'),
@@ -95,19 +94,29 @@ function updateCommentInputAppearance() {
 
     inputs.forEach(input => {
         input.classList.remove('comment-input-rainbow');
-        // Use the author field's rendered foreground and force it above competing CSS rules.
-        input.style.setProperty('color', authorNameColor, 'important');
-        input.style.setProperty('-webkit-text-fill-color', authorNameTextFillColor, 'important');
         input.style.backgroundImage = 'none';
         input.style.backgroundClip = 'border-box';
         input.style.webkitBackgroundClip = 'border-box';
-        input.style.fontFamily = colorMode === 'dot'
-            ? "'k8x12S', sans-serif"
-            : colorMode === 'split_custom'
-                ? "serif"
-                : "'Akshar', 'GenZenGothicKaiC', sans-serif";
-        input.style.fontWeight = colorMode === 'split_custom' ? '900' : 'normal';
-        input.style.fontStyle = colorMode === 'split_custom' ? 'italic' : 'normal';
+
+        if (input.matches('md-outlined-text-field')) {
+            input.style.setProperty(
+                '--md-outlined-text-field-input-text-color',
+                'var(--md-sys-color-on-surface)'
+            );
+            input.style.setProperty('--md-outlined-text-field-input-text-font', textFont);
+            input.style.setProperty(
+                '--md-outlined-text-field-label-text-color',
+                'var(--md-sys-color-on-surface-variant)'
+            );
+            input.style.fontWeight = colorMode === 'split_custom' ? '900' : 'normal';
+            input.style.fontStyle = colorMode === 'split_custom' ? 'italic' : 'normal';
+        } else {
+            input.style.setProperty('color', 'var(--md-sys-color-on-surface)', 'important');
+            input.style.setProperty('-webkit-text-fill-color', 'var(--md-sys-color-on-surface)', 'important');
+            input.style.fontFamily = textFont;
+            input.style.fontWeight = colorMode === 'split_custom' ? '900' : 'normal';
+            input.style.fontStyle = colorMode === 'split_custom' ? 'italic' : 'normal';
+        }
     });
 }
 predefinedColorSelect.addEventListener('change', updateCommentInputAppearance);
@@ -612,26 +621,24 @@ if (predefinedColorSelect.value === 'rainbow') {
       const tabNewBtn = document.getElementById('tabNewBtn');
       const tabTrendBtn = document.getElementById('tabTrendBtn');
       const tabPollBtn = document.getElementById('tabPollBtn');
+      const feedTabs = document.getElementById('feedTabs');
       const pollTabContent = document.getElementById('pollTabContent');
       const twiArea = document.getElementById('twiArea');
-      if (tabNewBtn) {
-          const selected = tab === 'new';
-          tabNewBtn.classList.toggle('active-tab', selected);
-          if (selected) tabNewBtn.setAttribute('aria-current', 'page');
-          else tabNewBtn.removeAttribute('aria-current');
+
+      const selectedTabIndex = { new: 0, trend: 1, polls: 2 }[tab];
+      if (feedTabs && selectedTabIndex !== undefined) {
+          feedTabs.activeTabIndex = selectedTabIndex;
       }
-      if (tabTrendBtn) {
-          const selected = tab === 'trend';
-          tabTrendBtn.classList.toggle('active-tab', selected);
-          if (selected) tabTrendBtn.setAttribute('aria-current', 'page');
-          else tabTrendBtn.removeAttribute('aria-current');
-      }
-      if (tabPollBtn) {
-          const selected = tab === 'polls';
-          tabPollBtn.classList.toggle('active-tab', selected);
-          if (selected) tabPollBtn.setAttribute('aria-current', 'page');
-          else tabPollBtn.removeAttribute('aria-current');
-      }
+      [
+          [tabNewBtn, tab === 'new'],
+          [tabTrendBtn, tab === 'trend'],
+          [tabPollBtn, tab === 'polls']
+      ].forEach(([tabElement, selected]) => {
+          if (!tabElement) return;
+          tabElement.toggleAttribute('active', selected);
+          if (selected) tabElement.setAttribute('aria-current', 'page');
+          else tabElement.removeAttribute('aria-current');
+      });
       if (pollTabContent) pollTabContent.hidden = tab !== 'polls';
       if (twiArea) twiArea.classList.toggle('polls-tab-active', tab === 'polls');
       if (tweetStream) tweetStream.style.display = tab === 'polls' ? 'none' : '';
@@ -650,6 +657,15 @@ if (predefinedColorSelect.value === 'rainbow') {
           await loadTrendingTweets();
           setupTrendingRealtimeListeners();
       }
+  }
+
+  // Material Webのmd-tabsから選択変更を受け取り、既存のフィード切替処理へ接続する。
+  const materialFeedTabs = document.getElementById('feedTabs');
+  if (materialFeedTabs) {
+      materialFeedTabs.addEventListener('change', () => {
+          const selectedTab = ['new', 'trend', 'polls'][materialFeedTabs.activeTabIndex];
+          if (selectedTab) void switchFeedTab(selectedTab);
+      });
   }
 
   // 話題タブ：likedTweets（👍が付いた投稿だけの索引）から新着順に最大100件を読み込む
