@@ -3106,7 +3106,7 @@ md-outlined-button {
     border-radius: var(--md-sys-shape-corner-full);
     background: var(--md-sys-color-surface-container-low);
     --md-primary-tab-active-indicator-color: var(--md-sys-color-primary);
-    --md-primary-tab-active-indicator-shape: var(--md-sys-shape-corner-full);
+    --md-primary-tab-container-shape: var(--md-sys-shape-corner-full);
     --md-primary-tab-label-text-font: var(--md-sys-typescale-label-large-font);
 }
 
