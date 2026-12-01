@@ -1,13 +1,18 @@
 // Material Web components are registered before the legacy application scripts run.
 // This preserves the app's existing classic-script globals and initialization order.
-import '@material/web/button/filled-button.js';
-import '@material/web/button/outlined-button.js';
-import '@material/web/button/filled-tonal-button.js';
-import '@material/web/textfield/outlined-text-field.js';
-import '@material/web/select/outlined-select.js';
-import '@material/web/select/select-option.js';
-import '@material/web/tabs/tabs.js';
-import '@material/web/tabs/primary-tab.js';
+const materialComponents = [
+    '@material/web/button/filled-button.js',
+    '@material/web/button/outlined-button.js',
+    '@material/web/button/filled-tonal-button.js',
+    '@material/web/textfield/outlined-text-field.js',
+    '@material/web/select/outlined-select.js',
+    '@material/web/select/select-option.js',
+    '@material/web/tabs/tabs.js',
+    '@material/web/tabs/primary-tab.js',
+    '@material/web/checkbox/checkbox.js',
+    '@material/web/slider/slider.js',
+    '@material/web/fab/fab.js'
+];
 
 const legacyScripts = [
     'https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js',
@@ -36,6 +41,9 @@ function loadClassicScript(src) {
 }
 
 try {
+    // Dynamic imports keep module-load failures inside this error boundary.
+    await Promise.all(materialComponents.map(specifier => import(specifier)));
+
     await Promise.all([
         customElements.whenDefined('md-filled-button'),
         customElements.whenDefined('md-outlined-button'),
@@ -44,7 +52,10 @@ try {
         customElements.whenDefined('md-outlined-select'),
         customElements.whenDefined('md-select-option'),
         customElements.whenDefined('md-tabs'),
-        customElements.whenDefined('md-primary-tab')
+        customElements.whenDefined('md-primary-tab'),
+        customElements.whenDefined('md-checkbox'),
+        customElements.whenDefined('md-slider'),
+        customElements.whenDefined('md-fab')
     ]);
 
     for (const src of legacyScripts) {
