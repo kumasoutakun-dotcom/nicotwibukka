@@ -10,7 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Akshar:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=20261201-color-sync">
+<link rel="stylesheet" href="style.css?v=20261201-material-web">
+<script type="importmap">
+{
+  "imports": {
+    "@material/web/": "https://esm.run/@material/web@2.5.0/"
+  }
+}
+</script>
+
 
   <!-- フォントはfonts.cssで埋め込み済み(k8x12S, GenZenGothicKaiC) -->
 </head>
@@ -55,8 +63,23 @@
 
         <div id="formArea">
             <form id="tweetForm">
-                <input type="text" id="nickname" placeholder="名前(匿名歓迎)" required>
-                <input type="text" id="comment" placeholder="つぶやこう！" maxlength="140" required>
+                <md-outlined-text-field
+                    id="nickname"
+                    name="nickname"
+                    label="名前"
+                    placeholder="名前(匿名歓迎)"
+                    aria-label="投稿者名"
+                    required>
+                </md-outlined-text-field>
+                <md-outlined-text-field
+                    id="comment"
+                    name="comment"
+                    label="投稿内容"
+                    placeholder="つぶやこう！"
+                    aria-label="投稿内容"
+                    maxlength="140"
+                    required>
+                </md-outlined-text-field>
                 <div id="splitInputContainer" style="display: none; flex-direction: column; width: 100%; gap: 10px; margin-top: 10px;">
                     <input type="text" id="comment_part1" placeholder="前半（朱色・赤）" maxlength="70">
                     <input type="text" id="comment_part2" placeholder="後半（銀・藍）" maxlength="70">
@@ -64,35 +87,32 @@
 
                 <div class="form-row">
                     <span class="form-field">
-                        <label for="commentType">形式</label>
-                        <select id="commentType">
-                            <option value="normal" selected>通常</option>
-                            <option value="center_fixed">中央</option>
-                        </select>
+                        <md-outlined-select id="commentType" label="形式" aria-label="形式">
+                            <md-select-option value="normal" selected><div slot="headline">通常</div></md-select-option>
+                            <md-select-option value="center_fixed"><div slot="headline">中央</div></md-select-option>
+                        </md-outlined-select>
                     </span>
 
                     <span class="form-field">
-                        <label for="commentSize">大きさ</label>
-                        <select id="commentSize">
-                            <option value="small">小</option>
-                            <option value="medium" selected>中</option>
-                            <option value="large">大</option>
-                        </select>
+                        <md-outlined-select id="commentSize" label="大きさ" aria-label="大きさ">
+                            <md-select-option value="small"><div slot="headline">小</div></md-select-option>
+                            <md-select-option value="medium" selected><div slot="headline">中</div></md-select-option>
+                            <md-select-option value="large"><div slot="headline">大</div></md-select-option>
+                        </md-outlined-select>
                     </span>
 
                     <span class="form-field">
-                        <label for="predefinedColor">文字</label>
-                        <select id="predefinedColor">
-                           <option value="#FFFFFF" selected>白</option>
-                           <option value="#FF0000">赤</option>
-                           <option value="#FFFF00">黄</option>
-                           <option value="#00FFFF">シアン</option>
-                           <option value="#00FF00">緑</option>
-                           <option value="rainbow">虹色</option>
-                           <option value="custom">カスタム</option>
-                           <option value="split_custom">五千兆</option>
-                           <option value="dot">ドット</option>
-                        </select>
+                        <md-outlined-select id="predefinedColor" label="文字" aria-label="文字色">
+                            <md-select-option value="#FFFFFF" selected><div slot="headline">白</div></md-select-option>
+                            <md-select-option value="#FF0000"><div slot="headline">赤</div></md-select-option>
+                            <md-select-option value="#FFFF00"><div slot="headline">黄</div></md-select-option>
+                            <md-select-option value="#00FFFF"><div slot="headline">シアン</div></md-select-option>
+                            <md-select-option value="#00FF00"><div slot="headline">緑</div></md-select-option>
+                            <md-select-option value="rainbow"><div slot="headline">虹色</div></md-select-option>
+                            <md-select-option value="custom"><div slot="headline">カスタム</div></md-select-option>
+                            <md-select-option value="split_custom"><div slot="headline">五千兆</div></md-select-option>
+                            <md-select-option value="dot"><div slot="headline">ドット</div></md-select-option>
+                        </md-outlined-select>
                     </span>
 
                     <div id="colorPickerContainer">
@@ -102,8 +122,8 @@
 
                     <input type="hidden" id="parentKey" value="">
                     <span class="button-group">
-                        <button type="submit">投稿</button>
-                        <button type="button" id="clearInputBtn" onclick="(function(){ document.getElementById('comment').value=''; document.getElementById('comment_part1').value=''; document.getElementById('comment_part2').value=''; const p=document.getElementById('quotePreviewContainer'); if(p){p.style.display='none'; p.innerHTML='';} })()">クリア</button>
+                        <md-filled-button type="submit">投稿</md-filled-button>
+                        <md-outlined-button type="button" id="clearInputBtn" onclick="(function(){ document.getElementById('comment').value=''; document.getElementById('comment_part1').value=''; document.getElementById('comment_part2').value=''; const p=document.getElementById('quotePreviewContainer'); if(p){p.style.display='none'; p.innerHTML='';} })()">クリア</md-outlined-button>
                     </span>
                 </div>
             </form>
@@ -118,20 +138,20 @@
     接続がありません
 </div>
 
-            <div id="feedTabs" aria-label="投稿表示の切り替え">
-                <button type="button" id="tabNewBtn" class="feed-tab active-tab" onclick="switchFeedTab('new')" aria-current="page">
-                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/></svg></span>
-                    <span class="feed-tab-label">新着</span>
-                </button>
-                <button type="button" id="tabTrendBtn" class="feed-tab" onclick="switchFeedTab('trend')">
-                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 5-5 3 3 8-9"/><path d="M14 6h6v6"/></svg></span>
-                    <span class="feed-tab-label">話題</span>
-                </button>
-                <button type="button" id="tabPollBtn" class="feed-tab" onclick="switchFeedTab('polls')">
-                    <span class="feed-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span>
-                    <span class="feed-tab-label">投票</span>
-                </button>
-            </div>
+            <md-tabs id="feedTabs" aria-label="投稿表示の切り替え" active-tab-index="0">
+                <md-primary-tab id="tabNewBtn" active inline-icon aria-controls="tweetStream">
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8 8h8M8 11.5h8M8 15h5"/></svg>
+                    新着
+                </md-primary-tab>
+                <md-primary-tab id="tabTrendBtn" inline-icon aria-controls="tweetStream">
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 5-5 3 3 8-9"/><path d="M14 6h6v6"/></svg>
+                    話題
+                </md-primary-tab>
+                <md-primary-tab id="tabPollBtn" inline-icon aria-controls="pollTabContent">
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>
+                    投票
+                </md-primary-tab>
+            </md-tabs>
             <div id="tweetStream"></div>
             <div id="pollTabContent" hidden></div>
             <div id="allUsers">
@@ -194,17 +214,6 @@
 
 
 
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js"></script>
-<script src="utils.js"></script>
-<script src="layout.js"></script>
-<script src="ranking.js"></script>
-<script src="settings.js"></script>
-<script src="timeline.js"></script>
-<script src="comments.js"></script>
-<script src="firebase.js?v=20261201-color-sync"></script>
-<script src="polls.js"></script>
+<script type="module" src="app-loader.js?v=20261201-material-web"></script>
 </body>
 </html>
