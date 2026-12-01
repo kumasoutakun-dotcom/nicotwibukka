@@ -1,0 +1,15 @@
+/* 投稿フォームの文字サイズをアクションボタンと同じ24pxに統一する。 */
+#tweetForm md-outlined-text-field {
+    --md-outlined-text-field-label-text-size: 24px;
+    --md-outlined-text-field-input-text-size: 24px;
+}
+
+#tweetForm md-outlined-select {
+    --md-outlined-select-text-field-label-text-size: 24px;
+    --md-outlined-select-text-field-input-text-size: 24px;
+}
+
+#tweetForm #splitInputContainer md-outlined-text-field {
+    --md-outlined-text-field-label-text-size: 24px;
+    --md-outlined-text-field-input-text-size: 24px;
+}
