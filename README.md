@@ -180,7 +180,7 @@ app-loader.js
 
 ## 動作の仕組み
 
-1. `index.html` がFirebase SDK、DOMPurify、CSS、各JavaScriptを読み込みます。
+1. `index.html` がImport Mapと `app-loader.js` を読み込みます。ローダーはMaterial Webの必要なコンポーネントを登録してから、Firebase SDK・DOMPurify・既存JavaScriptを依存順に読み込みます。
 2. `firebase.js` がFirebaseを初期化し、匿名認証を完了させます。
 3. Realtime Databaseから投稿・投票などを取得し、変更をリアルタイムに画面へ反映します。
 4. 投稿・投票などのデータはFirebaseに保存され、利用者間で共有されます。
