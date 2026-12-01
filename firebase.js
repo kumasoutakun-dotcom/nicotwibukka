@@ -105,11 +105,13 @@ function updateCommentInputAppearance() {
             );
             input.style.setProperty('--md-outlined-text-field-input-text-font', textFont);
             input.style.setProperty(
+                '--md-outlined-text-field-input-text-weight',
+                colorMode === 'split_custom' ? '900' : '400'
+            );
+            input.style.setProperty(
                 '--md-outlined-text-field-label-text-color',
                 'var(--md-sys-color-on-surface-variant)'
             );
-            input.style.fontWeight = colorMode === 'split_custom' ? '900' : 'normal';
-            input.style.fontStyle = colorMode === 'split_custom' ? 'italic' : 'normal';
         } else {
             input.style.setProperty('color', 'var(--md-sys-color-on-surface)', 'important');
             input.style.setProperty('-webkit-text-fill-color', 'var(--md-sys-color-on-surface)', 'important');
