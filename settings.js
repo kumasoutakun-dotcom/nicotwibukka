@@ -209,6 +209,6 @@ if (utilitySidebarToggle && utilitySidebarContent) {
             'aria-label',
             isOpening ? '表示設定を閉じる' : '表示設定を開く'
         );
-        utilitySidebarToggle.textContent = isOpening ? '×' : '⚙';
+        // Keep the slotted Material Web FAB icon intact; the expanded state is reflected by aria-expanded.
     });
 }
