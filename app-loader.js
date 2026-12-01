@@ -1,20 +1,7 @@
 // Material Web components are registered before the legacy application scripts run.
-// This preserves the app's existing classic-script globals and initialization order.
-const materialComponents = [
-    '@material/web/button/filled-button.js',
-    '@material/web/button/outlined-button.js',
-    '@material/web/button/filled-tonal-button.js',
-    '@material/web/textfield/outlined-text-field.js',
-    '@material/web/select/outlined-select.js',
-    '@material/web/select/select-option.js',
-    '@material/web/tabs/tabs.js',
-    '@material/web/tabs/primary-tab.js',
-    '@material/web/checkbox/checkbox.js',
-    '@material/web/radio/radio.js',
-    '@material/web/slider/slider.js',
-    '@material/web/fab/fab.js'
-];
-
+// esm.run bundles individual entry points separately, which can register shared
+// elements (such as md-ripple) more than once. Load the documented all.js bundle
+// once so every component shares the same module graph.
 const legacyScripts = [
     'https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js',
     'https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js',
@@ -42,8 +29,10 @@ function loadClassicScript(src) {
 }
 
 try {
-    // Dynamic imports keep module-load failures inside this error boundary.
-    await Promise.all(materialComponents.map(specifier => import(specifier)));
+    // esm.run recommends the single all.js entry point when using its CDN.
+    // Importing many component entry points independently can duplicate shared
+    // registrations and abort the entire module initialization.
+    await import('@material/web/all.js');
 
     await Promise.all([
         customElements.whenDefined('md-filled-button'),
