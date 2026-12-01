@@ -11,6 +11,7 @@
 - [アカウントと権限の引き継ぎ](#アカウントと権限の引き継ぎ)
 - [主な機能](#主な機能)
 - [利用技術](#利用技術)
+- [Material Webの実装方針](#material-webの実装方針)
 - [リポジトリ構成](#リポジトリ構成)
 - [動作の仕組み](#動作の仕組み)
 - [Firebaseの設定と管理](#firebaseの設定と管理)
@@ -120,11 +121,22 @@ GitHubとFirebaseの所有・保管用アカウントとして、部活で共用
 | フロントエンド | HTML / CSS / JavaScript（フレームワークなし） |
 | データベース | Firebase Realtime Database |
 | 認証 | Firebase Authentication（匿名認証） |
-| 表示ライブラリ | DOMPurify |
+| UIコンポーネント | `@material/web` 2.5.0 |
+| サニタイズ | DOMPurify |
 | フォント | k8x12S、GenZenGothicKaiC、Akshar |
 | 公開 | GitHub Pages |
 
-ビルドツールやパッケージマネージャーは使用していません。HTML・CSS・JavaScriptをブラウザで直接読み込む構成です。
+ビルドツールやパッケージマネージャーは使用していません。Material Webはバージョンを固定してesm.runのImport Mapから読み込み、アプリ本体のJavaScriptは従来どおりブラウザで直接読み込む構成です。
+
+## Material Webの実装方針
+
+UIコンポーネントにはGoogle公式の `@material/web` を使用します。具体的な選定理由、System Token、Component Token、フォント、独自カードの扱い、移行時の注意点は [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) を正とします。
+
+- Material Webのバージョンは固定し、利用コンポーネントだけをimportします。
+- テーマの基準値は `--md-sys-color-*` / `--md-sys-shape-*` です。
+- Material Webコンポーネントは公式のComponent Tokenで調整し、Shadow DOM内部を直接上書きしません。
+- 投稿カード・引用カードなど固有UIは、必要に応じて通常のHTML/CSSで実装し、System Tokenを参照します。
+- 旧 `--m3-*` 変数は未移行箇所のための互換エイリアスです。新しいCSSで追加使用せず、既存箇所を段階的に移行します。
 
 ## リポジトリ構成
 
@@ -132,7 +144,8 @@ GitHubとFirebaseの所有・保管用アカウントとして、部活で共用
 
 | ファイル | 役割 |
 |---|---|
-| `index.html` | 画面構造、フォーム、タブ、各パネル、外部ライブラリとJSの読み込み |
+| `index.html` | 画面構造、フォーム、タブ、各パネル、Import Mapとアプリローダーの読み込み |
+| `app-loader.js` | Material Webコンポーネントを登録してから、従来のJavaScriptを依存順に読み込む |
 | `style.css` | レイアウト、配色、カード、レスポンシブ表示、アニメーション |
 | `fonts.css` | k8x12S・GenZenGothicKaiCなどのフォント定義 |
 | `utils.js` | 投稿制限、サニタイズ補助、日付・引用・文字列処理などの共通関数 |
@@ -146,20 +159,24 @@ GitHubとFirebaseの所有・保管用アカウントとして、部活で共用
 
 ### JavaScriptの読み込み順
 
-`index.html` では、次の順番で読み込みます。
+`index.html` は最初に `app-loader.js` を読み込みます。ローダーはMaterial Webの各コンポーネントが登録されたことを確認してから、次の順番で従来のJavaScriptを読み込みます。
 
 ```text
-utils.js
-  → layout.js
-  → ranking.js
-  → settings.js
-  → timeline.js
-  → comments.js
-  → firebase.js
-  → polls.js
+app-loader.js
+  ├─ @material/webの必要なコンポーネントをimport
+  ├─ customElements.whenDefined()で登録完了を確認
+  └─ 既存スクリプトを順番に読み込む
+       utils.js
+         → layout.js
+         → ranking.js
+         → settings.js
+         → timeline.js
+         → comments.js
+         → firebase.js
+         → polls.js
 ```
 
-各ファイルはグローバルスコープの関数・変数を共有しています。依存関係を確認せずに順番を変更しないでください。特に `polls.js` は `firebase.js` が初期化するFirebase関連の変数・認証完了処理を利用するため、後ろに置きます。
+各ファイルはグローバルスコープの関数・変数を共有しています。依存関係を確認せずに順番を変更しないでください。特に `settings.js` と `firebase.js` はMaterial Webの入力欄・選択欄を初期化時点から操作するため、Material Webの登録前に読み込んではいけません。また、`polls.js` は `firebase.js` が初期化するFirebase関連の変数・認証完了処理を利用するため、後ろに置きます。
 
 ## 動作の仕組み
 
