@@ -23,11 +23,11 @@ const legacyScripts = [
     'utils.js',
     'layout.js',
     'ranking.js',
-    'settings.js?v=20261201-material-web-final2',
-    'timeline.js?v=20261201-material-web-final2',
+    'settings.js?v=20261201-material-web-sidebarfix',
+    'timeline.js?v=20261201-material-web-sidebarfix',
     'comments.js',
-    'firebase.js?v=20261201-material-web-final2',
-    'polls.js?v=20261201-material-web-final2'
+    'firebase.js?v=20261201-material-web-sidebarfix',
+    'polls.js?v=20261201-material-web-sidebarfix'
 ];
 
 function loadClassicScript(src) {
@@ -62,6 +62,22 @@ try {
 
     for (const src of legacyScripts) {
         await loadClassicScript(src);
+    }
+
+    // Bind the Material Web FAB after component registration and legacy DOM initialization.
+    // This keeps the utility panel independent from settings.js initialization side effects.
+    const utilityToggle = document.getElementById('utilitySidebarToggle');
+    const utilityContent = document.getElementById('utilitySidebarContent');
+    if (utilityToggle && utilityContent) {
+        utilityToggle.addEventListener('click', () => {
+            const opening = utilityContent.hidden;
+            utilityContent.hidden = !opening;
+            utilityToggle.setAttribute('aria-expanded', String(opening));
+            utilityToggle.setAttribute(
+                'aria-label',
+                opening ? '表示設定を閉じる' : '表示設定を開く'
+            );
+        });
     }
 } catch (error) {
     console.error('Material Webまたはアプリスクリプトの読み込みに失敗しました。', error);
