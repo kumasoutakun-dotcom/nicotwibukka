@@ -45,16 +45,12 @@
         scale = Math.min(windowWidth / 800, windowHeight / 600);
         scale = Math.min(scale, 1.0);
     } else if (isSquare) {
-        // 正方形帯: タブのページズームを50%にすると全体のバランスが良くなる、
-        // という手動での確認結果を式に組み込んだもの。
-        // ページズーム50%は実質的にwindow.innerWidth/innerHeightが2倍になった状態と
-        // 等価で、それを下の通常式に通すと「windowWidth/800によるクランプの効きが
-        // windowWidth/400相当になる」→ 結果的に「通常のクランプ上下限(0.5〜1.0)を
-        // そのまま半分(0.25〜0.5)にし、windowWidth/800の閾値はそのまま」と同じ値になる
-        // ことが計算で確認できたため、ズーム操作なしで直接その式を使う。
+        // 正方形帯: 縦長・横長と同じ倍率範囲(0.5〜1.0)を使う。
+        // 以前の0.25〜0.5という半分の倍率は、ブラウザのページズームを
+        // コード側で再現する特殊処理だったため、通常表示と倍率が二重にずれる原因になる。
         scale = (windowHeight * 1.5) / Math.max(windowWidth, windowHeight);
-        scale = Math.max(0.25, scale);
-        scale = Math.min(0.5, scale);
+        scale = Math.max(0.5, scale);
+        scale = Math.min(1.0, scale);
         if (windowWidth < windowHeight) {
             scale = Math.min(scale, windowWidth / 800);
         }
