@@ -51,9 +51,9 @@
         scale = (windowHeight * 1.5) / Math.max(windowWidth, windowHeight);
         scale = Math.max(0.5, scale);
         scale = Math.min(1.0, scale);
-        if (windowWidth < windowHeight) {
-            scale = Math.min(scale, windowWidth / 800);
-        }
+        // 正方形帯では縦横比に関係なく、画面幅を800px基準で縮小する。
+        // windowWidth === windowHeight の場合も幅制限を必ず適用する。
+        scale = Math.min(scale, windowWidth / 800);
     } else {
         scale = (windowHeight * 1.5) / Math.max(windowWidth, windowHeight);
         scale = Math.max(0.5, scale);
