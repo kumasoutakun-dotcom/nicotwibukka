@@ -576,8 +576,7 @@ input::placeholder {
     font-family: 'k8x12S', sans-serif;
 }
 
-input#comment  { min-width: 300px; }
-input#nickname { max-width: 130px; flex: none; }
+/* Main author/comment fields are Material Web text-field components (styled below). */
 
 #colorPickerContainer {
     display: flex;
