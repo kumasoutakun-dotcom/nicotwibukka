@@ -1,0 +1,60 @@
+// Material Web components are registered before the legacy application scripts run.
+// This preserves the app's existing classic-script globals and initialization order.
+import '@material/web/button/filled-button.js';
+import '@material/web/button/outlined-button.js';
+import '@material/web/button/filled-tonal-button.js';
+import '@material/web/textfield/outlined-text-field.js';
+import '@material/web/select/outlined-select.js';
+import '@material/web/select/select-option.js';
+import '@material/web/tabs/tabs.js';
+import '@material/web/tabs/primary-tab.js';
+
+const legacyScripts = [
+    'https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js',
+    'https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.3.6/purify.min.js',
+    'utils.js',
+    'layout.js',
+    'ranking.js',
+    'settings.js',
+    'timeline.js',
+    'comments.js',
+    'firebase.js?v=20261201-material-web',
+    'polls.js'
+];
+
+function loadClassicScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Failed to load script: ' + src));
+        document.body.appendChild(script);
+    });
+}
+
+try {
+    await Promise.all([
+        customElements.whenDefined('md-filled-button'),
+        customElements.whenDefined('md-outlined-button'),
+        customElements.whenDefined('md-filled-tonal-button'),
+        customElements.whenDefined('md-outlined-text-field'),
+        customElements.whenDefined('md-outlined-select'),
+        customElements.whenDefined('md-select-option'),
+        customElements.whenDefined('md-tabs'),
+        customElements.whenDefined('md-primary-tab')
+    ]);
+
+    for (const src of legacyScripts) {
+        await loadClassicScript(src);
+    }
+} catch (error) {
+    console.error('Material Webまたはアプリスクリプトの読み込みに失敗しました。', error);
+    const warning = document.getElementById('usageWarning');
+    if (warning) {
+        warning.style.display = 'block';
+        warning.textContent = '画面部品またはアプリの読み込みに失敗しました。通信状態を確認して再読み込みしてください。';
+    }
+}
