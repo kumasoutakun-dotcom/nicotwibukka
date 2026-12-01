@@ -23,11 +23,11 @@ const legacyScripts = [
     'utils.js',
     'layout.js',
     'ranking.js',
-    'settings.js',
-    'timeline.js',
+    'settings.js?v=20261201-material-web-final2',
+    'timeline.js?v=20261201-material-web-final2',
     'comments.js',
-    'firebase.js?v=20261201-material-web',
-    'polls.js'
+    'firebase.js?v=20261201-material-web-final2',
+    'polls.js?v=20261201-material-web-final2'
 ];
 
 function loadClassicScript(src) {
