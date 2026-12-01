@@ -425,7 +425,7 @@
       font: inherit;
     }
     #pollCreatorBox #pollTitle,
-    #pollCreatorBox .poll-choice-row input {
+    #pollCreatorBox .poll-choice-row md-outlined-text-field {
       font-family: 'Akshar', 'GenZenGothicKaiC', sans-serif;
     }
     #pollCreatorBox input[type="text"]:focus,
@@ -440,7 +440,7 @@
       gap: 6px;
       margin-top: 5px;
     }
-    #pollCreatorBox .poll-choice-row input { flex: 1; min-width: 0; }
+    #pollCreatorBox .poll-choice-row md-outlined-text-field { flex: 1; min-width: 0; }
     #pollCreatorBox .poll-choice-remove {
       flex: 0 0 36px;
       width: 36px;
@@ -511,17 +511,25 @@
   modal.innerHTML = `
     <div id="pollCreatorBox" role="dialog" aria-modal="true" aria-labelledby="pollCreatorTitle">
       <h3 id="pollCreatorTitle">投票を作成</h3>
-      <label for="pollTitle">質問・投票タイトル</label><input id="pollTitle" type="text" maxlength="80" placeholder="例：次の企画は何がいい？">
+      <md-outlined-text-field id="pollTitle" label="質問・投票タイトル" aria-label="質問・投票タイトル" maxlength="80" placeholder="例：次の企画は何がいい？"></md-outlined-text-field>
       <label>選択肢（2〜6個）</label>
       <div id="pollChoiceFields"></div>
-      <div class="poll-creator-actions"><button type="button" id="pollAddChoice" class="secondary">＋ 選択肢を追加</button></div>
-      <label for="pollDuration">投票期間</label>
-      <select id="pollDuration"><option value="10">10秒</option><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">1分</option><option value="120">2分</option><option value="180">3分</option><option value="240">4分</option><option value="300">5分</option></select>
-      <label class="poll-check"><input type="checkbox" id="pollMultiple"> 複数選択を許可</label>
-      <label class="poll-check"><input type="checkbox" id="pollShowResults" checked> 投票前でも途中経過を表示</label>
-      <label class="poll-check"><input type="checkbox" id="pollShowVoters"> 選択肢ごとの票数を表示</label>
+      <div class="poll-creator-actions"><md-outlined-button type="button" id="pollAddChoice" class="secondary">＋ 選択肢を追加</md-outlined-button></div>
+      <md-outlined-select id="pollDuration" label="投票期間" aria-label="投票期間">
+        <md-select-option value="10"><div slot="headline">10秒</div></md-select-option>
+        <md-select-option value="15"><div slot="headline">15秒</div></md-select-option>
+        <md-select-option value="30" selected><div slot="headline">30秒</div></md-select-option>
+        <md-select-option value="60"><div slot="headline">1分</div></md-select-option>
+        <md-select-option value="120"><div slot="headline">2分</div></md-select-option>
+        <md-select-option value="180"><div slot="headline">3分</div></md-select-option>
+        <md-select-option value="240"><div slot="headline">4分</div></md-select-option>
+        <md-select-option value="300"><div slot="headline">5分</div></md-select-option>
+      </md-outlined-select>
+      <label class="poll-check"><md-checkbox id="pollMultiple" aria-label="複数選択を許可" touch-target="wrapper"></md-checkbox> 複数選択を許可</label>
+      <label class="poll-check"><md-checkbox id="pollShowResults" checked aria-label="投票前でも途中経過を表示" touch-target="wrapper"></md-checkbox> 投票前でも途中経過を表示</label>
+      <label class="poll-check"><md-checkbox id="pollShowVoters" aria-label="選択肢ごとの票数を表示" touch-target="wrapper"></md-checkbox> 選択肢ごとの票数を表示</label>
       <div id="pollCreatorStatus" role="status"></div>
-      <div class="poll-creator-actions"><button type="button" id="pollCreateSubmit">作成して表示</button><button type="button" id="pollCreateCancel" class="secondary">キャンセル</button></div>
+      <div class="poll-creator-actions"><md-filled-button type="button" id="pollCreateSubmit">作成して表示</md-filled-button><md-outlined-button type="button" id="pollCreateCancel" class="secondary">キャンセル</md-outlined-button></div>
     </div>`;
   document.documentElement.appendChild(modal);
 
@@ -598,9 +606,10 @@ updateCreateButton();
   function addChoiceField(value) {
     const row = document.createElement('div');
     row.className = 'poll-choice-row';
-    const input = document.createElement('input');
+    const input = document.createElement('md-outlined-text-field');
     input.type = 'text';
     input.maxLength = 40;
+    input.setAttribute('aria-label', '投票の選択肢' + (choicesBox.children.length + 1));
     input.placeholder = '選択肢' + (choicesBox.children.length + 1);
     input.value = value || '';
     const remove = document.createElement('button');
@@ -622,7 +631,7 @@ updateCreateButton();
     const rows = [...choicesBox.querySelectorAll('.poll-choice-row')];
     const count = rows.length;
     rows.forEach((row, index) => {
-      const input = row.querySelector('input');
+      const input = row.querySelector('md-outlined-text-field');
       const remove = row.querySelector('.poll-choice-remove');
       input.placeholder = '選択肢' + (index + 1);
       remove.disabled = count <= 2;
