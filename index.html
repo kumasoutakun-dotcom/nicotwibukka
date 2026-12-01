@@ -205,9 +205,15 @@
     <div id="exportModal">
         <div id="exportModalBox">
             <h3>📥 履歴の書き出し範囲</h3>
-            <div id="exportFormatRow">
-                <label><input type="radio" name="exportFormat" value="txt" checked> txt</label>
-                <label><input type="radio" name="exportFormat" value="json"> JSON</label>
+            <div id="exportFormatRow" role="radiogroup" aria-label="書き出し形式">
+                <div class="export-format-option">
+                    <md-radio id="exportFormatTxt" name="exportFormat" value="txt" checked aria-label="txt"></md-radio>
+                    <label for="exportFormatTxt">txt</label>
+                </div>
+                <div class="export-format-option">
+                    <md-radio id="exportFormatJson" name="exportFormat" value="json" aria-label="JSON"></md-radio>
+                    <label for="exportFormatJson">JSON</label>
+                </div>
             </div>
             <md-filled-tonal-button class="export-option-btn" id="exportBtnRecent" type="button" onclick="runExport('recent')">
                 📋 直近100件（メモリ上のデータ）

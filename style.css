@@ -3254,3 +3254,22 @@ md-fab[size="small"] {
 .utility-checkbox-label md-checkbox {
     flex: 0 0 auto;
 }
+
+
+/* Material Web radio buttons for mutually exclusive export formats. */
+md-radio {
+    --md-radio-icon-color: var(--md-sys-color-on-surface-variant);
+    --md-radio-selected-icon-color: var(--md-sys-color-primary);
+    --md-radio-icon-size: 20px;
+}
+
+#exportFormatRow .export-format-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#exportFormatRow label {
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-typescale-label-large-font);
+}

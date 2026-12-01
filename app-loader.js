@@ -10,6 +10,7 @@ const materialComponents = [
     '@material/web/tabs/tabs.js',
     '@material/web/tabs/primary-tab.js',
     '@material/web/checkbox/checkbox.js',
+    '@material/web/radio/radio.js',
     '@material/web/slider/slider.js',
     '@material/web/fab/fab.js'
 ];
@@ -54,6 +55,7 @@ try {
         customElements.whenDefined('md-tabs'),
         customElements.whenDefined('md-primary-tab'),
         customElements.whenDefined('md-checkbox'),
+        customElements.whenDefined('md-radio'),
         customElements.whenDefined('md-slider'),
         customElements.whenDefined('md-fab')
     ]);

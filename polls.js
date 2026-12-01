@@ -444,14 +444,14 @@
     #pollCreatorBox .poll-choice-remove {
       flex: 0 0 36px;
       width: 36px;
+      min-width: 36px;
       min-height: 36px;
       padding: 0;
-      border: 1px solid var(--m3-error);
-      border-radius: 9999px;
-      background: var(--m3-error-container);
-      color: var(--m3-on-error-container);
-      font-size: 18px;
-      line-height: 1;
+      --md-outlined-button-container-shape: var(--md-sys-shape-corner-full);
+      --md-outlined-button-outline-color: var(--md-sys-color-error);
+      --md-outlined-button-label-text-color: var(--md-sys-color-error);
+      --md-outlined-button-label-text-font: var(--md-sys-typescale-label-large-font);
+      --md-outlined-button-label-text-size: 18px;
     }
     #pollCreatorBox .poll-choice-remove:disabled { opacity: 0.35; cursor: not-allowed; }
     #pollCreatorBox .poll-creator-actions {
@@ -612,7 +612,7 @@ updateCreateButton();
     input.setAttribute('aria-label', '投票の選択肢' + (choicesBox.children.length + 1));
     input.placeholder = '選択肢' + (choicesBox.children.length + 1);
     input.value = value || '';
-    const remove = document.createElement('button');
+    const remove = document.createElement('md-outlined-button');
     remove.type = 'button';
     remove.className = 'poll-choice-remove';
     remove.textContent = '×';

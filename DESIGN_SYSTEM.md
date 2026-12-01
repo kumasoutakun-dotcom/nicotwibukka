@@ -36,6 +36,8 @@
 | 控えめなアクション | `<md-outlined-button>` / `<md-text-button>` |
 | 1行入力 | `<md-outlined-text-field>` |
 | 選択メニュー | `<md-outlined-select>` と `<md-select-option>` |
+| 排他的な選択肢 | `<md-radio>`（同じ `name` でグループ化） |
+| ON/OFF設定 | `<md-checkbox>` |
 | 主要ナビゲーション | `<md-tabs>` と `<md-primary-tab>` |
 
 アクションの重要度に応じてfilled / tonal / outlined / textを選ぶ。見た目だけを理由に全ボタンを同じ種類にしない。

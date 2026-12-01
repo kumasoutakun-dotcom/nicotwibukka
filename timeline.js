@@ -838,7 +838,9 @@ function isPollStreamData(data) {
 
   // 選択中の書き出し形式（txt/json）にあわせて、どちらかの関数を呼び分ける
   function downloadTweetsInSelectedFormat(tweetsObj, suffix) {
-    const checked = document.querySelector('input[name="exportFormat"]:checked');
+    const checked = Array.from(
+        document.querySelectorAll('md-radio[name="exportFormat"]')
+    ).find(radio => radio.checked);
     const format = checked ? checked.value : 'txt';
     if (format === 'json') {
         downloadTweetsAsJson(tweetsObj, suffix);
