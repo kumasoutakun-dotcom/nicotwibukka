@@ -1,4 +1,4 @@
-/* 投稿フォームの文字サイズをアクションボタンと同じ24pxに統一する。 */
+/* 投稿フォームとタブの文字サイズを統一する。 */
 #tweetForm md-outlined-text-field {
     --md-outlined-text-field-label-text-size: 24px;
     --md-outlined-text-field-input-text-size: 24px;
@@ -16,4 +16,9 @@
 #tweetForm #splitInputContainer md-outlined-text-field {
     --md-outlined-text-field-label-text-size: 24px;
     --md-outlined-text-field-input-text-size: 24px;
+}
+
+/* 新着・話題・投票タブ */
+#feedTabs md-primary-tab {
+    --md-primary-tab-label-text-size: 24px;
 }
