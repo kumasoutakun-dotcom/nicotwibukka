@@ -1217,7 +1217,7 @@ updateCreateButton();
   modal.querySelector('#pollCreateSubmit').addEventListener('click', async () => {
     const title = modal.querySelector('#pollTitle').value.trim();
     const creatorName = getCreatorName();
-    const choiceInputs = [...choicesBox.querySelectorAll('input')];
+    const choiceInputs = [...choicesBox.querySelectorAll('md-outlined-text-field')];
     const choices = choiceInputs.map(input => input.value.trim());
     const duration = Number(modal.querySelector('#pollDuration').value);
 
