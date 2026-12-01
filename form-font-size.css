@@ -5,6 +5,10 @@
 }
 
 #tweetForm md-outlined-select {
+    --md-outlined-select-text-field-label-text-font: 'k8x12S', sans-serif;
+    --md-outlined-select-text-field-input-text-font: 'k8x12S', sans-serif;
+    --md-sys-typescale-body-large-font: 'k8x12S', sans-serif;
+    --md-sys-typescale-label-large-font: 'k8x12S', sans-serif;
     --md-outlined-select-text-field-label-text-size: 24px;
     --md-outlined-select-text-field-input-text-size: 24px;
 }
