@@ -176,10 +176,23 @@ updateCommentInputAppearance();
 
 
 // 必須項目のブラウザー検証メッセージは3秒後に閉じ、通常表示へ戻す。
+// Material Webの入力欄は内部のshadow DOMにフォーカスがある場合があるため、
+// カスタム要素本体だけでなく内部inputと実際のactiveElementもblurする。
 form.addEventListener('invalid', (event) => {
     const field = event.target;
     if (!field || typeof field.blur !== 'function') return;
+
     setTimeout(() => {
+        const innerInput = field.shadowRoot?.querySelector('input, textarea');
+        const activeElement = document.activeElement;
+
+        if (innerInput && typeof innerInput.blur === 'function') {
+            innerInput.blur();
+        }
+        if (activeElement && activeElement !== document.body &&
+            typeof activeElement.blur === 'function') {
+            activeElement.blur();
+        }
         field.blur();
     }, 3000);
 }, true);
