@@ -2120,9 +2120,6 @@ textarea {
 #utilitySidebarToggle svg {
     transition: transform 180ms var(--m3-motion-standard, ease);
 }
-#utilitySidebarToggle[aria-expanded="true"] svg {
-    transform: rotate(45deg);
-}
 
 /* Material Web's FAB owns its visible surface inside Shadow DOM. */
 #utilitySidebarToggle {
