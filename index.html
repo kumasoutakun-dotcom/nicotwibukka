@@ -133,7 +133,7 @@
                     <input type="hidden" id="parentKey" value="">
                     <span class="button-group">
                         <md-filled-button type="submit">投稿</md-filled-button>
-                        <md-outlined-button type="button" id="clearInputBtn" onclick="(function(){ const comment=document.getElementById('comment'); comment.value=''; comment.dispatchEvent(new Event('input')); const part1=document.getElementById('comment_part1'); const part2=document.getElementById('comment_part2'); part1.value=''; part2.value=''; part1.dispatchEvent(new Event('input')); part2.dispatchEvent(new Event('input')); const p=document.getElementById('quotePreviewContainer'); if(p){p.style.display='none'; p.innerHTML='';} })()">クリア</md-outlined-button>
+                        <md-outlined-button type="button" id="clearInputBtn">クリア</md-outlined-button>
                     </span>
                 </div>
             </form>
