@@ -460,7 +460,7 @@
       margin-top: 14px;
     }
     #pollCreatorBox button {
-      min-height: 40px;
+      min-height: 48px;
       padding: 8px 16px;
       border: 1px solid var(--m3-primary);
       border-radius: 9999px;
