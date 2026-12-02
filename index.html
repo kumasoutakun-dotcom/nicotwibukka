@@ -73,22 +73,20 @@
         </div>
 
         <div id="formArea">
-            <form id="tweetForm">
+            <form id="tweetForm" novalidate>
                 <md-outlined-text-field
                     id="nickname"
                     name="nickname"
                     label="名前"
                     placeholder="名前(匿名歓迎)"
-                    aria-label="投稿者名"
-                    required>
+                    aria-label="投稿者名">
                 </md-outlined-text-field>
                 <md-outlined-text-field
                     id="comment"
                     name="comment"
                     label="投稿内容"
                     placeholder="つぶやこう！"
-                    aria-label="投稿内容"
-                    required>
+                    aria-label="投稿内容">
                 </md-outlined-text-field>
                 <div id="splitInputContainer" style="display: none; flex-direction: column; width: 100%; gap: 10px; margin-top: 10px;">
                     <md-outlined-text-field id="comment_part1" label="前半" placeholder="前半（朱色・赤）" aria-label="投稿内容の前半"></md-outlined-text-field>
