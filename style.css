@@ -2631,6 +2631,11 @@ body,
     background: var(--m3-surface-container-low);
 }
 
+/* フォーム内の最下段コントロールとカード下枠の間に余白を確保する。 */
+#tweetForm {
+    padding-bottom: 8px;
+}
+
 #replayPanel,
 #tweetStream .tweet,
 .tweet {
