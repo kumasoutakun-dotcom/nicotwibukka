@@ -3051,8 +3051,8 @@ md-outlined-button {
 }
 
 #tweetForm md-outlined-select#predefinedColor {
-    width: 104px;
-    min-width: 94px;
+    width: 140px;
+    min-width: 130px;
 }
 
 #tweetForm .button-group md-filled-button,
