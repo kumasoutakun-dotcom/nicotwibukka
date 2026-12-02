@@ -3062,7 +3062,7 @@ md-outlined-button {
 }
 
 #tweetForm #clearInputBtn {
-    --md-outlined-button-label-text-color: var(--md-sys-color-tertiary);
+    --md-outlined-button-label-text-color: #843554;
     --md-outlined-button-outline-color: var(--md-sys-color-outline-variant);
 }
 
@@ -3116,7 +3116,7 @@ md-outlined-button {
     --md-outlined-button-label-text-size: 24px;
 }
 #tweetForm #clearInputBtn {
-    --md-outlined-button-label-text-color: var(--md-sys-color-tertiary);
+    --md-outlined-button-label-text-color: #843554;
 }
 #pollCreatorButton {
     --md-filled-tonal-button-container-color: var(--md-sys-color-secondary-container);
