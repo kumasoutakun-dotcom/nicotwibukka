@@ -129,6 +129,25 @@ function updateCommentCharacterCount() {
 commentInput.addEventListener('input', updateCommentCharacterCount);
 updateCommentCharacterCount();
 
+// 五千兆形式の前半・後半も、各70文字のカウンターをラベル内に表示する。
+const SPLIT_COMMENT_MAX_LENGTH = 70;
+const splitCommentFields = [
+    { input: document.getElementById('comment_part1'), label: '前半' },
+    { input: document.getElementById('comment_part2'), label: '後半' }
+];
+function updateSplitCommentCharacterCount() {
+    splitCommentFields.forEach(({ input, label }) => {
+        if (input.value.length > SPLIT_COMMENT_MAX_LENGTH) {
+            input.value = input.value.slice(0, SPLIT_COMMENT_MAX_LENGTH);
+        }
+        input.label = `${label}（${input.value.length}/${SPLIT_COMMENT_MAX_LENGTH}）`;
+    });
+}
+splitCommentFields.forEach(({ input }) => {
+    input.addEventListener('input', updateSplitCommentCharacterCount);
+});
+updateSplitCommentCharacterCount();
+
 predefinedColorSelect.addEventListener('change', updateCommentInputAppearance);
 commentColorPicker.addEventListener('input', updateCommentInputAppearance);
 updateCommentInputAppearance();
@@ -339,6 +358,7 @@ if (predefinedColorSelect.value === 'rainbow') {
             if (predefinedColorSelect.value === 'split_custom') {
                 document.getElementById('comment_part1').value = '';
                 document.getElementById('comment_part2').value = '';
+                updateSplitCommentCharacterCount();
             } else {
                 commentInput.value = '';
             }
