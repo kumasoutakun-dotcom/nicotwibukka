@@ -13,7 +13,7 @@ const legacyScripts = [
     'settings.js?v=20261201-material-web-sidebarfix',
     'timeline.js?v=20261201-material-web-sidebarfix',
     'comments.js',
-    'firebase.js?v=20261201-material-web-sidebarfix',
+    'firebase.js?v=20261202-required-validation-1',
     'polls.js?v=20261201-material-web-sidebarfix'
 ];
 
