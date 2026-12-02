@@ -361,6 +361,7 @@ if (predefinedColorSelect.value === 'rainbow') {
                 updateSplitCommentCharacterCount();
             } else {
                 commentInput.value = '';
+                commentInput.dispatchEvent(new Event('input'));
             }
             const quotePreviewEl = document.getElementById('quotePreviewContainer');
             if (quotePreviewEl) { quotePreviewEl.style.display = 'none'; quotePreviewEl.innerHTML = ''; }
