@@ -117,6 +117,18 @@ function updateCommentInputAppearance() {
         }
     });
 }
+// 投稿内容の文字数をラベル末尾に表示する。Material Web標準カウンターはmaxlength属性を外して非表示にし、ここで上限を管理する。
+const COMMENT_MAX_LENGTH = 140;
+const commentLabelBase = '投稿内容';
+function updateCommentCharacterCount() {
+    if (commentInput.value.length > COMMENT_MAX_LENGTH) {
+        commentInput.value = commentInput.value.slice(0, COMMENT_MAX_LENGTH);
+    }
+    commentInput.label = `${commentLabelBase}（${commentInput.value.length}/${COMMENT_MAX_LENGTH}）`;
+}
+commentInput.addEventListener('input', updateCommentCharacterCount);
+updateCommentCharacterCount();
+
 predefinedColorSelect.addEventListener('change', updateCommentInputAppearance);
 commentColorPicker.addEventListener('input', updateCommentInputAppearance);
 updateCommentInputAppearance();
