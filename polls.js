@@ -351,7 +351,7 @@
       box-sizing: border-box;
       width: auto;
       min-width: 0;
-      min-height: 42px;
+      min-height: 50px;
       margin: 0 7px 0 0;
       padding: 8px 16px;
       border: 1px solid var(--m3-outline-variant);
