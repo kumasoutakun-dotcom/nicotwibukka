@@ -3056,8 +3056,9 @@ md-outlined-button {
 }
 
 #tweetForm .button-group md-filled-button,
-#tweetForm .button-group md-outlined-button {
-    min-height: 44px;
+#tweetForm .button-group md-outlined-button,
+#tweetForm .button-group #pollCreatorButton {
+    min-height: 50px;
     flex: 0 0 auto;
 }
 
