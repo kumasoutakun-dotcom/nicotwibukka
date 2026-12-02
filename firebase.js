@@ -175,27 +175,63 @@ commentColorPicker.addEventListener('input', updateCommentInputAppearance);
 updateCommentInputAppearance();
 
 
-// 必須項目のブラウザー検証メッセージは3秒後に閉じ、通常表示へ戻す。
-// Material Webの入力欄は内部のshadow DOMにフォーカスがある場合があるため、
-// カスタム要素本体だけでなく内部inputと実際のactiveElementもblurする。
-form.addEventListener('invalid', (event) => {
-    const field = event.target;
-    if (!field || typeof field.blur !== 'function') return;
+// 必須入力エラーはMaterial Web側で明示的に管理する。
+// ブラウザー標準の検証吹き出しには依存せず、3秒後または入力開始時に解除する。
+const splitPart1Input = document.getElementById('comment_part1');
+const splitPart2Input = document.getElementById('comment_part2');
+const validationTimers = new WeakMap();
+const requiredErrorMessage = 'このフィールドを入力してください';
 
-    setTimeout(() => {
-        const innerInput = field.shadowRoot?.querySelector('input, textarea');
-        const activeElement = document.activeElement;
+function clearRequiredFieldError(field) {
+    if (!field) return;
+    const timer = validationTimers.get(field);
+    if (timer) {
+        clearTimeout(timer);
+        validationTimers.delete(field);
+    }
+    field.error = false;
+    field.errorText = '';
+}
 
-        if (innerInput && typeof innerInput.blur === 'function') {
-            innerInput.blur();
-        }
-        if (activeElement && activeElement !== document.body &&
-            typeof activeElement.blur === 'function') {
-            activeElement.blur();
-        }
-        field.blur();
+function showRequiredFieldError(field) {
+    if (!field) return;
+    clearRequiredFieldError(field);
+    field.errorText = requiredErrorMessage;
+    field.error = true;
+    const timer = setTimeout(() => {
+        field.error = false;
+        field.errorText = '';
+        validationTimers.delete(field);
     }, 3000);
-}, true);
+    validationTimers.set(field, timer);
+}
+
+[nicknameInput, commentInput, splitPart1Input, splitPart2Input].forEach((field) => {
+    field.addEventListener('input', () => clearRequiredFieldError(field));
+});
+
+function validatePostForm() {
+    [nicknameInput, commentInput, splitPart1Input, splitPart2Input]
+        .forEach(clearRequiredFieldError);
+
+    let isValid = true;
+    if (!nicknameInput.value.trim()) {
+        showRequiredFieldError(nicknameInput);
+        isValid = false;
+    }
+
+    if (predefinedColorSelect.value === 'split_custom') {
+        if (!splitPart1Input.value.trim() && !splitPart2Input.value.trim()) {
+            showRequiredFieldError(splitPart1Input);
+            isValid = false;
+        }
+    } else if (!commentInput.value.trim()) {
+        showRequiredFieldError(commentInput);
+        isValid = false;
+    }
+
+    return isValid;
+}
 
      // --- インターネット接続監視ロジック ---
 function updateConnectionStatus() {
@@ -414,10 +450,10 @@ if (predefinedColorSelect.value === 'rainbow') {
 }
 
   form.addEventListener('submit', function(e) {
-    e.preventDefault(); 
-    submitTweet(); 
-
-  });
+    e.preventDefault();
+    if (!validatePostForm()) return;
+    submitTweet();
+});
 
   // 👍更新: いいねの追加/取り消しと、話題タブ用インデックス(likedTweets)への同期
   async function toggleReaction(key, data) {
