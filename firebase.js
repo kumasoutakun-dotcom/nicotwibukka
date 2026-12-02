@@ -129,6 +129,12 @@ function updateCommentCharacterCount() {
 commentInput.addEventListener('input', updateCommentCharacterCount);
 updateCommentCharacterCount();
 
+// 通常投稿欄の値と文字数表示を、常に同じ状態へリセットする。
+function resetCommentInput() {
+    commentInput.value = '';
+    updateCommentCharacterCount();
+}
+
 // 五千兆形式の前半・後半も、各70文字のカウンターをラベル内に表示する。
 const SPLIT_COMMENT_MAX_LENGTH = 70;
 const splitCommentFields = [
@@ -147,6 +153,22 @@ splitCommentFields.forEach(({ input }) => {
     input.addEventListener('input', updateSplitCommentCharacterCount);
 });
 updateSplitCommentCharacterCount();
+
+// クリアボタンも送信後と同じリセット処理を使い、各カウンターを直接更新する。
+document.getElementById('clearInputBtn').addEventListener('click', () => {
+    resetCommentInput();
+
+    splitCommentFields.forEach(({ input }) => {
+        input.value = '';
+    });
+    updateSplitCommentCharacterCount();
+
+    const quotePreviewEl = document.getElementById('quotePreviewContainer');
+    if (quotePreviewEl) {
+        quotePreviewEl.style.display = 'none';
+        quotePreviewEl.innerHTML = '';
+    }
+});
 
 predefinedColorSelect.addEventListener('change', updateCommentInputAppearance);
 commentColorPicker.addEventListener('input', updateCommentInputAppearance);
@@ -360,8 +382,7 @@ if (predefinedColorSelect.value === 'rainbow') {
                 document.getElementById('comment_part2').value = '';
                 updateSplitCommentCharacterCount();
             } else {
-                commentInput.value = '';
-                commentInput.dispatchEvent(new Event('input'));
+                resetCommentInput();
             }
             const quotePreviewEl = document.getElementById('quotePreviewContainer');
             if (quotePreviewEl) { quotePreviewEl.style.display = 'none'; quotePreviewEl.innerHTML = ''; }
