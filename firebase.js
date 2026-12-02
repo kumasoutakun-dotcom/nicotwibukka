@@ -121,14 +121,6 @@ predefinedColorSelect.addEventListener('change', updateCommentInputAppearance);
 commentColorPicker.addEventListener('input', updateCommentInputAppearance);
 updateCommentInputAppearance();
 
-// 投稿内容の文字数をラベル末尾に表示する。
-const commentLabelBase = '投稿内容';
-function updateCommentCharacterCount() {
-    const count = commentInput.value.length;
-    commentInput.label = `${commentLabelBase}（${count}/140）`;
-}
-commentInput.addEventListener('input', updateCommentCharacterCount);
-updateCommentCharacterCount();
 
 // 必須項目のブラウザー検証メッセージは3秒後に閉じ、通常表示へ戻す。
 form.addEventListener('invalid', (event) => {
